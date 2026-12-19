@@ -173,6 +173,28 @@ def fig_pool(explo: dict) -> None:
     plt.close(fig)
 
 
+def fig_pool_heldout(explo: dict) -> None:
+    """D4 test: mean harmful swaps vs pool size, averaged over the held-out replays."""
+    pols = [("tau0", SLOTS[0]), ("tau2", SLOTS[1]), ("sat", SLOTS[2])]
+    fig, axes = plt.subplots(1, 2, figsize=(3.5, 1.9), sharey=True)
+    for ax, v in zip(axes, (7, 30), strict=True):
+        for pol, colour in pols:
+            ks = sorted({x["k"] for r in explo.values() for x in r["E1"]})
+            mean = [np.mean([x["harmful"] for r in explo.values() for x in r["E1"]
+                             if x["policy"] == pol and x["window"] == v and x["k"] == k])
+                    for k in ks]  # fmt: skip
+            label = "SAT" if pol == "sat" else POLICY_LABEL[pol]
+            ax.plot(ks, mean, marker="o", ms=3, lw=1.5, color=colour, label=label)
+        ax.set_title(f"V = {v} d", fontsize=7.5, color=INK)
+        ax.set_xlabel("candidates (k)")
+        ax.grid(axis="x", visible=False)
+    axes[0].set_ylabel("harmful swaps\n(held-out mean)")
+    axes[0].legend(fontsize=6.5)
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "pool_size_heldout.pdf")
+    plt.close(fig)
+
+
 def explo_numbers(explo: dict) -> dict[str, str]:
     """Macros for E1/E2 (exploratory, protocol D3)."""
     vals: dict[str, str] = {}
@@ -392,6 +414,13 @@ def numbers_tex(results: dict, params: dict) -> str:
         worse = sum(next(x for x in r["results"] if x["policy"] == "sat" and x["window"] == 30)
                     ["diff_vs_tau2_ci"][0] > 0 for r in held)  # fmt: skip
         vals["ho/sat/30/sigworse_tau2"] = str(worse)
+        for pol in ("tau2", "tau5", "sat"):
+            vals[f"ho/{pol}/30/sigworse_tau0"] = str(sum(
+                next(x for x in r["results"] if x["policy"] == pol and x["window"] == 30)
+                ["diff_vs_tau0_ci"][0] > 0 for r in held))  # fmt: skip
+        sat_never = sum(next(x for x in r["results"] if x["policy"] == "sat" and x["window"] == 30)
+                        ["swaps"] == 0 for r in held)  # fmt: skip
+        vals["ho/sat/30/zero_swaps"] = str(sat_never)
     log = subprocess.run(["git", "log", "--format=%h", "--", "docs/study-protocol.md"],
                          cwd=ROOT, capture_output=True, text=True).stdout.split()  # fmt: skip
     vals["protocol_commit"] = log[-1] if log else "unknown"  # first version (pre-registration)
@@ -428,7 +457,12 @@ def main() -> None:
     fig_cities(results, max(study["windows"]))
     explo_file = ROOT / "reports/study/exploratory.json"
     if explo_file.exists():
-        fig_pool(json.loads(explo_file.read_text()))
+        explo = json.loads(explo_file.read_text())
+        explo.pop("_summary", None)
+        fig_pool({k: v for k, v in explo.items() if not is_heldout(k)})
+        held_explo = {k: v for k, v in explo.items() if is_heldout(k)}
+        if held_explo:
+            fig_pool_heldout(held_explo)
     from src.study.hypotheses import CONTROLS
     from src.study.tables import write_all
 

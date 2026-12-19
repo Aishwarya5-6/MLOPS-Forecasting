@@ -14,6 +14,7 @@ An end-to-end MLOps platform that forecasts Hyderabad air quality (PM2.5). The p
 - **Rules compared:** thresholds of 0–10%, a Diebold–Mariano test rule and never-switch, each with 7-, 14- and 30-day validation windows.
 - **Pre-registration:** the protocol was fixed before any result: [docs/study-protocol.md](docs/study-protocol.md), first commit `9f5db7a`, with all later deviations recorded in the same file.
 - **Main finding:** promoting on any improvement swapped the model 30–44 times a year, and 36–55% of those swaps made the next week worse. Harmful swaps grew with the number of candidate models, as selection bias predicts. A 2% threshold on a 30-day window removed most swaps and was not significantly less accurate in any dataset; 5% removed even more but was slightly worse in one city (Chennai, +0.6%).
+- **Held-out test:** the findings replicated on 8 untouched city-years (2017–2019). A parameter-free *selection-adjusted threshold* (SAT), specified before testing, made 2 harmful swaps in total across those 8 years, against 61 for always-promote. It achieves this by switching rarely, so τ=2% remains the better default for accuracy.
 
 **Reproduce the paper's numbers, tables and figures:**
 

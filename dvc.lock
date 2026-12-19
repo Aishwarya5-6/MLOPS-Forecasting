@@ -260,8 +260,8 @@ stages:
       nfiles: 16
     - path: src/study/cache.py
       hash: md5
-      md5: 0a03d96bd1355224b68d3185c60c5b77
-      size: 6930
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
     - path: src/train.py
       hash: md5
       md5: 82a211e26a5dbb0378bb7a827046139a
@@ -306,12 +306,69 @@ stages:
           - sarima
           - xgb
           - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
         study.datasets:
           cams: data/processed/pm25_hourly.parquet
           station: data/processed/station_pm25_hourly.parquet
           station_delhi: data/processed/station_delhi.parquet
           station_bengaluru: data/processed/station_bengaluru.parquet
           station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
         study.lstm_threads: 4
         study.max_window_days: 30
         study.refit_every_days: 30
@@ -340,12 +397,12 @@ stages:
       size: 15414
     - path: src/study/policies.py
       hash: md5
-      md5: ceca4406cf94edeaf3d77d090bd5fd91
-      size: 1961
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
     - path: src/study/replay.py
       hash: md5
-      md5: 45cdb6a1fcc28c651cd058e42c381db7
-      size: 8877
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
     - path: src/study/stats.py
       hash: md5
       md5: 8d5b1e3f4065bfc120f2f2953409471b
@@ -360,6 +417,23 @@ stages:
             station_delhi: data/processed/station_delhi.parquet
             station_bengaluru: data/processed/station_bengaluru.parquet
             station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
           dataset_candidates:
             station_delhi:
             - snaive
@@ -372,6 +446,46 @@ stages:
             - xgb
             - xgb_tuned
             station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
             - snaive
             - sarima
             - xgb
@@ -394,6 +508,22 @@ stages:
               cache: station_bengaluru
             station_chennai:
               cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
           lstm_threads: 4
           replay_days: 365
           max_window_days: 30
@@ -441,12 +571,12 @@ stages:
     outs:
     - path: reports/study/cams/results.json
       hash: md5
-      md5: 81eff15f2e752dd7b95c6829740322af
-      size: 91467
+      md5: 83fadc089accfd7c6d4e089170d5ef37
+      size: 97756
     - path: reports/study/cams/summary.csv
       hash: md5
-      md5: 8d2bb57b5858d6237bdbac6cddeab121
-      size: 1259
+      md5: 2820852c5c7103048ca5a96a502fa873
+      size: 1423
   study_cache@station:
     cmd: python -m src.study.cache --dataset station
     deps:
@@ -470,8 +600,8 @@ stages:
       nfiles: 16
     - path: src/study/cache.py
       hash: md5
-      md5: 0a03d96bd1355224b68d3185c60c5b77
-      size: 6930
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
     - path: src/train.py
       hash: md5
       md5: 82a211e26a5dbb0378bb7a827046139a
@@ -516,12 +646,69 @@ stages:
           - sarima
           - xgb
           - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
         study.datasets:
           cams: data/processed/pm25_hourly.parquet
           station: data/processed/station_pm25_hourly.parquet
           station_delhi: data/processed/station_delhi.parquet
           station_bengaluru: data/processed/station_bengaluru.parquet
           station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
         study.lstm_threads: 4
         study.max_window_days: 30
         study.refit_every_days: 30
@@ -555,8 +742,8 @@ stages:
       nfiles: 16
     - path: src/study/cache.py
       hash: md5
-      md5: 0a03d96bd1355224b68d3185c60c5b77
-      size: 6930
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
     - path: src/train.py
       hash: md5
       md5: 82a211e26a5dbb0378bb7a827046139a
@@ -601,12 +788,69 @@ stages:
           - sarima
           - xgb
           - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
         study.datasets:
           cams: data/processed/pm25_hourly.parquet
           station: data/processed/station_pm25_hourly.parquet
           station_delhi: data/processed/station_delhi.parquet
           station_bengaluru: data/processed/station_bengaluru.parquet
           station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
         study.lstm_threads: 4
         study.max_window_days: 30
         study.refit_every_days: 30
@@ -640,8 +884,8 @@ stages:
       nfiles: 16
     - path: src/study/cache.py
       hash: md5
-      md5: 0a03d96bd1355224b68d3185c60c5b77
-      size: 6930
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
     - path: src/train.py
       hash: md5
       md5: 82a211e26a5dbb0378bb7a827046139a
@@ -686,12 +930,69 @@ stages:
           - sarima
           - xgb
           - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
         study.datasets:
           cams: data/processed/pm25_hourly.parquet
           station: data/processed/station_pm25_hourly.parquet
           station_delhi: data/processed/station_delhi.parquet
           station_bengaluru: data/processed/station_bengaluru.parquet
           station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
         study.lstm_threads: 4
         study.max_window_days: 30
         study.refit_every_days: 30
@@ -725,8 +1026,8 @@ stages:
       nfiles: 16
     - path: src/study/cache.py
       hash: md5
-      md5: 0a03d96bd1355224b68d3185c60c5b77
-      size: 6930
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
     - path: src/train.py
       hash: md5
       md5: 82a211e26a5dbb0378bb7a827046139a
@@ -771,12 +1072,69 @@ stages:
           - sarima
           - xgb
           - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
         study.datasets:
           cams: data/processed/pm25_hourly.parquet
           station: data/processed/station_pm25_hourly.parquet
           station_delhi: data/processed/station_delhi.parquet
           station_bengaluru: data/processed/station_bengaluru.parquet
           station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
         study.lstm_threads: 4
         study.max_window_days: 30
         study.refit_every_days: 30
@@ -805,12 +1163,12 @@ stages:
       size: 15414
     - path: src/study/policies.py
       hash: md5
-      md5: ceca4406cf94edeaf3d77d090bd5fd91
-      size: 1961
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
     - path: src/study/replay.py
       hash: md5
-      md5: 45cdb6a1fcc28c651cd058e42c381db7
-      size: 8877
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
     - path: src/study/stats.py
       hash: md5
       md5: 8d5b1e3f4065bfc120f2f2953409471b
@@ -825,6 +1183,23 @@ stages:
             station_delhi: data/processed/station_delhi.parquet
             station_bengaluru: data/processed/station_bengaluru.parquet
             station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
           dataset_candidates:
             station_delhi:
             - snaive
@@ -837,6 +1212,46 @@ stages:
             - xgb
             - xgb_tuned
             station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
             - snaive
             - sarima
             - xgb
@@ -859,6 +1274,22 @@ stages:
               cache: station_bengaluru
             station_chennai:
               cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
           lstm_threads: 4
           replay_days: 365
           max_window_days: 30
@@ -906,12 +1337,12 @@ stages:
     outs:
     - path: reports/study/station/results.json
       hash: md5
-      md5: bd7b0dd47bfea5a4927c4c260be180a5
-      size: 90259
+      md5: e7ac459bdefe789a6a432dfe4cbe52ae
+      size: 97313
     - path: reports/study/station/summary.csv
       hash: md5
-      md5: 7327d2c906bd603b6c9394e3227570ee
-      size: 1279
+      md5: 6584441110a930ae149aad10f392ed4c
+      size: 1447
   study_replay@station_nolstm:
     cmd: python -m src.study.replay --replay station_nolstm
     deps:
@@ -930,12 +1361,12 @@ stages:
       size: 15414
     - path: src/study/policies.py
       hash: md5
-      md5: ceca4406cf94edeaf3d77d090bd5fd91
-      size: 1961
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
     - path: src/study/replay.py
       hash: md5
-      md5: 45cdb6a1fcc28c651cd058e42c381db7
-      size: 8877
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
     - path: src/study/stats.py
       hash: md5
       md5: 8d5b1e3f4065bfc120f2f2953409471b
@@ -950,6 +1381,23 @@ stages:
             station_delhi: data/processed/station_delhi.parquet
             station_bengaluru: data/processed/station_bengaluru.parquet
             station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
           dataset_candidates:
             station_delhi:
             - snaive
@@ -962,6 +1410,46 @@ stages:
             - xgb
             - xgb_tuned
             station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
             - snaive
             - sarima
             - xgb
@@ -984,6 +1472,22 @@ stages:
               cache: station_bengaluru
             station_chennai:
               cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
           lstm_threads: 4
           replay_days: 365
           max_window_days: 30
@@ -1031,12 +1535,12 @@ stages:
     outs:
     - path: reports/study/station_nolstm/results.json
       hash: md5
-      md5: 20c047d48d6bdc14eaf3da71e57971b8
-      size: 89128
+      md5: aeb052cf963f2be8c3a07d5b902275a3
+      size: 95526
     - path: reports/study/station_nolstm/summary.csv
       hash: md5
-      md5: debc7f2e5ffd4cd31604ad395315a9fd
-      size: 1285
+      md5: a0b98bc0089a40d8b15aef61a284326e
+      size: 1453
   study_replay@station_delhi:
     cmd: python -m src.study.replay --replay station_delhi
     deps:
@@ -1055,12 +1559,12 @@ stages:
       size: 15414
     - path: src/study/policies.py
       hash: md5
-      md5: ceca4406cf94edeaf3d77d090bd5fd91
-      size: 1961
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
     - path: src/study/replay.py
       hash: md5
-      md5: 45cdb6a1fcc28c651cd058e42c381db7
-      size: 8877
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
     - path: src/study/stats.py
       hash: md5
       md5: 8d5b1e3f4065bfc120f2f2953409471b
@@ -1075,6 +1579,23 @@ stages:
             station_delhi: data/processed/station_delhi.parquet
             station_bengaluru: data/processed/station_bengaluru.parquet
             station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
           dataset_candidates:
             station_delhi:
             - snaive
@@ -1087,6 +1608,46 @@ stages:
             - xgb
             - xgb_tuned
             station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
             - snaive
             - sarima
             - xgb
@@ -1109,6 +1670,22 @@ stages:
               cache: station_bengaluru
             station_chennai:
               cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
           lstm_threads: 4
           replay_days: 365
           max_window_days: 30
@@ -1156,12 +1733,12 @@ stages:
     outs:
     - path: reports/study/station_delhi/results.json
       hash: md5
-      md5: e843cca11e45e9d3864866939c4d37c9
-      size: 76784
+      md5: 2b57900aae7d52e4500b7414febdf8b2
+      size: 81748
     - path: reports/study/station_delhi/summary.csv
       hash: md5
-      md5: 1d2280a1049a9cec7e6c88336d70e916
-      size: 1277
+      md5: 131645d6ad7544066fa1ec8050517476
+      size: 1438
   study_replay@station_bengaluru:
     cmd: python -m src.study.replay --replay station_bengaluru
     deps:
@@ -1180,12 +1757,12 @@ stages:
       size: 15414
     - path: src/study/policies.py
       hash: md5
-      md5: ceca4406cf94edeaf3d77d090bd5fd91
-      size: 1961
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
     - path: src/study/replay.py
       hash: md5
-      md5: 45cdb6a1fcc28c651cd058e42c381db7
-      size: 8877
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
     - path: src/study/stats.py
       hash: md5
       md5: 8d5b1e3f4065bfc120f2f2953409471b
@@ -1200,6 +1777,23 @@ stages:
             station_delhi: data/processed/station_delhi.parquet
             station_bengaluru: data/processed/station_bengaluru.parquet
             station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
           dataset_candidates:
             station_delhi:
             - snaive
@@ -1212,6 +1806,46 @@ stages:
             - xgb
             - xgb_tuned
             station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
             - snaive
             - sarima
             - xgb
@@ -1234,6 +1868,22 @@ stages:
               cache: station_bengaluru
             station_chennai:
               cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
           lstm_threads: 4
           replay_days: 365
           max_window_days: 30
@@ -1281,12 +1931,12 @@ stages:
     outs:
     - path: reports/study/station_bengaluru/results.json
       hash: md5
-      md5: 39ca5574bb147d69eeb4606186ac40e7
-      size: 79633
+      md5: d4360d1e4fafe0d208e04a3dd902d8c7
+      size: 83990
     - path: reports/study/station_bengaluru/summary.csv
       hash: md5
-      md5: 487fcfcaab964450655d31670060ecde
-      size: 1277
+      md5: c8c44027dc895c8a9d19fb52c14184b9
+      size: 1428
   study_replay@station_chennai:
     cmd: python -m src.study.replay --replay station_chennai
     deps:
@@ -1305,12 +1955,12 @@ stages:
       size: 15414
     - path: src/study/policies.py
       hash: md5
-      md5: ceca4406cf94edeaf3d77d090bd5fd91
-      size: 1961
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
     - path: src/study/replay.py
       hash: md5
-      md5: 45cdb6a1fcc28c651cd058e42c381db7
-      size: 8877
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
     - path: src/study/stats.py
       hash: md5
       md5: 8d5b1e3f4065bfc120f2f2953409471b
@@ -1325,6 +1975,23 @@ stages:
             station_delhi: data/processed/station_delhi.parquet
             station_bengaluru: data/processed/station_bengaluru.parquet
             station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
           dataset_candidates:
             station_delhi:
             - snaive
@@ -1337,6 +2004,46 @@ stages:
             - xgb
             - xgb_tuned
             station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
             - snaive
             - sarima
             - xgb
@@ -1359,6 +2066,22 @@ stages:
               cache: station_bengaluru
             station_chennai:
               cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
           lstm_threads: 4
           replay_days: 365
           max_window_days: 30
@@ -1406,43 +2129,79 @@ stages:
     outs:
     - path: reports/study/station_chennai/results.json
       hash: md5
-      md5: 046d4cfdfddfa08f658b03dd4a354149
-      size: 77933
+      md5: 3678f8e623a27fe349e92d2333fe6e61
+      size: 83774
     - path: reports/study/station_chennai/summary.csv
       hash: md5
-      md5: ca8d90264c9382eb56fb7b83f836e82c
-      size: 1269
+      md5: b9db9b53abd59fcabbd993a3a5e2831f
+      size: 1436
   study_hypotheses:
     cmd: python -m src.study.hypotheses
     deps:
     - path: reports/study/cams/results.json
       hash: md5
-      md5: 81eff15f2e752dd7b95c6829740322af
-      size: 91467
+      md5: 83fadc089accfd7c6d4e089170d5ef37
+      size: 97756
+    - path: reports/study/exploratory.json
+      hash: md5
+      md5: 1bc9549c564c92a468955e6377d18ce6
+      size: 121853
+    - path: reports/study/ho_bengaluru_2018/results.json
+      hash: md5
+      md5: c003394aa3475d6f333b160dbf4eae92
+      size: 94189
+    - path: reports/study/ho_bengaluru_2019/results.json
+      hash: md5
+      md5: b9b24b2debcc02a0dc7ff3c24805f331
+      size: 76765
+    - path: reports/study/ho_chennai_2018/results.json
+      hash: md5
+      md5: c8be0d595a082cae45e9de7094df4b0d
+      size: 80255
+    - path: reports/study/ho_chennai_2019/results.json
+      hash: md5
+      md5: 46b0b51e67f2722a2834d5c41eedfc95
+      size: 83192
+    - path: reports/study/ho_delhi_2018/results.json
+      hash: md5
+      md5: 44503c956c2946f7c395ee170570c8b9
+      size: 89478
+    - path: reports/study/ho_delhi_2019/results.json
+      hash: md5
+      md5: 400fd4bba7ca05a6d8715dd8d51df735
+      size: 83539
+    - path: reports/study/ho_hyderabad_2018/results.json
+      hash: md5
+      md5: 52987e7307eb722e2d4d191de8df7c0c
+      size: 87687
+    - path: reports/study/ho_hyderabad_2019/results.json
+      hash: md5
+      md5: 47e968b8af230a7819ee8034bedaac29
+      size: 86043
     - path: reports/study/station/results.json
       hash: md5
-      md5: bd7b0dd47bfea5a4927c4c260be180a5
-      size: 90259
+      md5: e7ac459bdefe789a6a432dfe4cbe52ae
+      size: 97313
     - path: reports/study/station_bengaluru/results.json
       hash: md5
-      md5: 39ca5574bb147d69eeb4606186ac40e7
-      size: 79633
+      md5: d4360d1e4fafe0d208e04a3dd902d8c7
+      size: 83990
     - path: reports/study/station_chennai/results.json
       hash: md5
-      md5: 046d4cfdfddfa08f658b03dd4a354149
-      size: 77933
+      md5: 3678f8e623a27fe349e92d2333fe6e61
+      size: 83774
     - path: reports/study/station_delhi/results.json
       hash: md5
-      md5: e843cca11e45e9d3864866939c4d37c9
-      size: 76784
+      md5: 2b57900aae7d52e4500b7414febdf8b2
+      size: 81748
     - path: reports/study/station_nolstm/results.json
       hash: md5
-      md5: 20c047d48d6bdc14eaf3da71e57971b8
-      size: 89128
+      md5: aeb052cf963f2be8c3a07d5b902275a3
+      size: 95526
     - path: src/study/hypotheses.py
       hash: md5
-      md5: d09620a1129fe82a6fc55211167cbc7d
-      size: 3478
+      md5: ab1b331f400bde03c2a764195ac6913d
+      size: 5482
     params:
       params.yaml:
         study.windows:
@@ -1452,31 +2211,31 @@ stages:
     outs:
     - path: reports/study/hypotheses.json
       hash: md5
-      md5: 208b2b5ff0d32211175925afb154cf18
-      size: 1822
+      md5: 335b780c8d9f7006ae09164373362c5f
+      size: 3836
   study_figures:
     cmd: python -m src.study.figures
     deps:
     - path: reports/study/exploratory.json
       hash: md5
-      md5: e2e352a2e9e1298d9cffa2dbb013a4c1
-      size: 35160
+      md5: 1bc9549c564c92a468955e6377d18ce6
+      size: 121853
     - path: reports/study/hypotheses.json
       hash: md5
-      md5: 208b2b5ff0d32211175925afb154cf18
-      size: 1822
+      md5: 335b780c8d9f7006ae09164373362c5f
+      size: 3836
     - path: reports/study/tracking_export.json
       hash: md5
       md5: d0da9dcf331efbc55cb5ec5900f9dc98
       size: 2914
     - path: src/study/figures.py
       hash: md5
-      md5: 08a3b86eb4d6a81fd2a85582afeafb2a
-      size: 20109
+      md5: 09688ca9a8df26c333912d7154d13e68
+      size: 24730
     - path: src/study/tables.py
       hash: md5
-      md5: 93c8f7059d6bae1dfbad537e91bee2cb
-      size: 10218
+      md5: 17dd2be9ede352e9951283982f7a4a9d
+      size: 11950
     params:
       params.yaml:
         study.windows:
@@ -1486,38 +2245,90 @@ stages:
     outs:
     - path: paper/figures
       hash: md5
-      md5: d7c3c66dffc77e7a1aecd748ade9ec68.dir
-      size: 152327
-      nfiles: 5
+      md5: 0b71fc34865f9a52f8fa242ccfde5207.dir
+      size: 171356
+      nfiles: 6
     - path: paper/numbers.tex
       hash: md5
-      md5: 768ab2010720667114d71e0696e5cffe
-      size: 152987
+      md5: 40ce7b63be5659e9d8198711b8d706e6
+      size: 380922
     - path: paper/tables
       hash: md5
-      md5: d3c11600f540589549828a87252e5be1.dir
-      size: 12153
-      nfiles: 11
+      md5: c212f95d23b396d0a72198057eb3e9f6.dir
+      size: 13572
+      nfiles: 12
   study_exploratory:
     cmd: python -m src.study.exploratory
     deps:
     - path: data/study
       hash: md5
-      md5: 0a6930b508282934b8e5696597f1fac4.dir
-      size: 2373423
-      nfiles: 23
+      md5: da1262e94222ce82f523c1afbabe726b.dir
+      size: 6060008
+      nfiles: 55
+    - path: reports/study/cams/results.json
+      hash: md5
+      md5: 83fadc089accfd7c6d4e089170d5ef37
+      size: 97756
+    - path: reports/study/ho_bengaluru_2018/results.json
+      hash: md5
+      md5: c003394aa3475d6f333b160dbf4eae92
+      size: 94189
+    - path: reports/study/ho_bengaluru_2019/results.json
+      hash: md5
+      md5: b9b24b2debcc02a0dc7ff3c24805f331
+      size: 76765
+    - path: reports/study/ho_chennai_2018/results.json
+      hash: md5
+      md5: c8be0d595a082cae45e9de7094df4b0d
+      size: 80255
+    - path: reports/study/ho_chennai_2019/results.json
+      hash: md5
+      md5: 46b0b51e67f2722a2834d5c41eedfc95
+      size: 83192
+    - path: reports/study/ho_delhi_2018/results.json
+      hash: md5
+      md5: 44503c956c2946f7c395ee170570c8b9
+      size: 89478
+    - path: reports/study/ho_delhi_2019/results.json
+      hash: md5
+      md5: 400fd4bba7ca05a6d8715dd8d51df735
+      size: 83539
+    - path: reports/study/ho_hyderabad_2018/results.json
+      hash: md5
+      md5: 52987e7307eb722e2d4d191de8df7c0c
+      size: 87687
+    - path: reports/study/ho_hyderabad_2019/results.json
+      hash: md5
+      md5: 47e968b8af230a7819ee8034bedaac29
+      size: 86043
+    - path: reports/study/station/results.json
+      hash: md5
+      md5: e7ac459bdefe789a6a432dfe4cbe52ae
+      size: 97313
+    - path: reports/study/station_bengaluru/results.json
+      hash: md5
+      md5: d4360d1e4fafe0d208e04a3dd902d8c7
+      size: 83990
+    - path: reports/study/station_chennai/results.json
+      hash: md5
+      md5: 3678f8e623a27fe349e92d2333fe6e61
+      size: 83774
+    - path: reports/study/station_delhi/results.json
+      hash: md5
+      md5: 2b57900aae7d52e4500b7414febdf8b2
+      size: 81748
     - path: src/study/exploratory.py
       hash: md5
-      md5: eb7b7d68a7bc4acc075e64d7e94c7819
-      size: 7274
+      md5: d519f928cf4ebc93a3d7726e052bd8f5
+      size: 9176
     - path: src/study/policies.py
       hash: md5
-      md5: ceca4406cf94edeaf3d77d090bd5fd91
-      size: 1961
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
     - path: src/study/replay.py
       hash: md5
-      md5: 45cdb6a1fcc28c651cd058e42c381db7
-      size: 8877
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
     - path: src/study/stats.py
       hash: md5
       md5: 8d5b1e3f4065bfc120f2f2953409471b
@@ -1532,6 +2343,23 @@ stages:
             station_delhi: data/processed/station_delhi.parquet
             station_bengaluru: data/processed/station_bengaluru.parquet
             station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
           dataset_candidates:
             station_delhi:
             - snaive
@@ -1544,6 +2372,46 @@ stages:
             - xgb
             - xgb_tuned
             station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
             - snaive
             - sarima
             - xgb
@@ -1566,6 +2434,22 @@ stages:
               cache: station_bengaluru
             station_chennai:
               cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
           lstm_threads: 4
           replay_days: 365
           max_window_days: 30
@@ -1613,5 +2497,2725 @@ stages:
     outs:
     - path: reports/study/exploratory.json
       hash: md5
-      md5: e2e352a2e9e1298d9cffa2dbb013a4c1
-      size: 35160
+      md5: 1bc9549c564c92a468955e6377d18ce6
+      size: 121853
+  study_cache@ho_hyderabad_2019:
+    cmd: python -m src.study.cache --dataset ho_hyderabad_2019
+    deps:
+    - path: configs
+      hash: md5
+      md5: 0b4fbf467a5945a1e75efa97fbb01e4d.dir
+      size: 2143
+      nfiles: 8
+    - path: data/processed/station_pm25_hourly.parquet
+      hash: md5
+      md5: 173140abde59a4162f30208c6e93e04e
+      size: 502658
+    - path: src/features.py
+      hash: md5
+      md5: 37cd4ec140484e119a43ec33be5613e2
+      size: 4673
+    - path: src/models
+      hash: md5
+      md5: 16251a6f92a4438a79d38f7801e9c3f9.dir
+      size: 57954
+      nfiles: 16
+    - path: src/study/cache.py
+      hash: md5
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
+    - path: src/train.py
+      hash: md5
+      md5: 82a211e26a5dbb0378bb7a827046139a
+      size: 6774
+    params:
+      params.yaml:
+        forecast.horizon: 24
+        seed: 42
+        study.candidates:
+          snaive:
+            model: seasonal_naive
+            config: configs/seasonal_naive.yaml
+          sarima:
+            model: sarima
+            config: configs/sarima.yaml
+          xgb:
+            model: xgb
+            config: configs/xgb.yaml
+            set:
+              log_target: true
+          xgb_tuned:
+            model: xgb
+            config: configs/xgb_tuned.yaml
+          lstm:
+            model: lstm
+            config: configs/lstm.yaml
+            set:
+              num_layers: 2
+        study.dataset_candidates:
+          station_delhi:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_bengaluru:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_chennai:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
+        study.datasets:
+          cams: data/processed/pm25_hourly.parquet
+          station: data/processed/station_pm25_hourly.parquet
+          station_delhi: data/processed/station_delhi.parquet
+          station_bengaluru: data/processed/station_bengaluru.parquet
+          station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
+        study.lstm_threads: 4
+        study.max_window_days: 30
+        study.refit_every_days: 30
+        study.replay_days: 365
+    outs:
+    - path: data/study/ho_hyderabad_2019
+      hash: md5
+      md5: b00ca76a27315250d3543a6a053d374f.dir
+      size: 403854
+      nfiles: 4
+  study_cache@ho_delhi_2019:
+    cmd: python -m src.study.cache --dataset ho_delhi_2019
+    deps:
+    - path: configs
+      hash: md5
+      md5: 0b4fbf467a5945a1e75efa97fbb01e4d.dir
+      size: 2143
+      nfiles: 8
+    - path: data/processed/station_delhi.parquet
+      hash: md5
+      md5: 4c4fd374c720bc12ed8743ed70ea8402
+      size: 616510
+    - path: src/features.py
+      hash: md5
+      md5: 37cd4ec140484e119a43ec33be5613e2
+      size: 4673
+    - path: src/models
+      hash: md5
+      md5: 16251a6f92a4438a79d38f7801e9c3f9.dir
+      size: 57954
+      nfiles: 16
+    - path: src/study/cache.py
+      hash: md5
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
+    - path: src/train.py
+      hash: md5
+      md5: 82a211e26a5dbb0378bb7a827046139a
+      size: 6774
+    params:
+      params.yaml:
+        forecast.horizon: 24
+        seed: 42
+        study.candidates:
+          snaive:
+            model: seasonal_naive
+            config: configs/seasonal_naive.yaml
+          sarima:
+            model: sarima
+            config: configs/sarima.yaml
+          xgb:
+            model: xgb
+            config: configs/xgb.yaml
+            set:
+              log_target: true
+          xgb_tuned:
+            model: xgb
+            config: configs/xgb_tuned.yaml
+          lstm:
+            model: lstm
+            config: configs/lstm.yaml
+            set:
+              num_layers: 2
+        study.dataset_candidates:
+          station_delhi:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_bengaluru:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_chennai:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
+        study.datasets:
+          cams: data/processed/pm25_hourly.parquet
+          station: data/processed/station_pm25_hourly.parquet
+          station_delhi: data/processed/station_delhi.parquet
+          station_bengaluru: data/processed/station_bengaluru.parquet
+          station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
+        study.lstm_threads: 4
+        study.max_window_days: 30
+        study.refit_every_days: 30
+        study.replay_days: 365
+    outs:
+    - path: data/study/ho_delhi_2019
+      hash: md5
+      md5: b4fe42b4c46bac70a42764704ec24395.dir
+      size: 523397
+      nfiles: 4
+  study_cache@ho_bengaluru_2019:
+    cmd: python -m src.study.cache --dataset ho_bengaluru_2019
+    deps:
+    - path: configs
+      hash: md5
+      md5: 0b4fbf467a5945a1e75efa97fbb01e4d.dir
+      size: 2143
+      nfiles: 8
+    - path: data/processed/station_bengaluru.parquet
+      hash: md5
+      md5: 9f26a76cab734f84dec7d0715d3c1f4a
+      size: 528056
+    - path: src/features.py
+      hash: md5
+      md5: 37cd4ec140484e119a43ec33be5613e2
+      size: 4673
+    - path: src/models
+      hash: md5
+      md5: 16251a6f92a4438a79d38f7801e9c3f9.dir
+      size: 57954
+      nfiles: 16
+    - path: src/study/cache.py
+      hash: md5
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
+    - path: src/train.py
+      hash: md5
+      md5: 82a211e26a5dbb0378bb7a827046139a
+      size: 6774
+    params:
+      params.yaml:
+        forecast.horizon: 24
+        seed: 42
+        study.candidates:
+          snaive:
+            model: seasonal_naive
+            config: configs/seasonal_naive.yaml
+          sarima:
+            model: sarima
+            config: configs/sarima.yaml
+          xgb:
+            model: xgb
+            config: configs/xgb.yaml
+            set:
+              log_target: true
+          xgb_tuned:
+            model: xgb
+            config: configs/xgb_tuned.yaml
+          lstm:
+            model: lstm
+            config: configs/lstm.yaml
+            set:
+              num_layers: 2
+        study.dataset_candidates:
+          station_delhi:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_bengaluru:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_chennai:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
+        study.datasets:
+          cams: data/processed/pm25_hourly.parquet
+          station: data/processed/station_pm25_hourly.parquet
+          station_delhi: data/processed/station_delhi.parquet
+          station_bengaluru: data/processed/station_bengaluru.parquet
+          station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
+        study.lstm_threads: 4
+        study.max_window_days: 30
+        study.refit_every_days: 30
+        study.replay_days: 365
+    outs:
+    - path: data/study/ho_bengaluru_2019
+      hash: md5
+      md5: 0466bf79001a7dd7cd303130d3cd9343.dir
+      size: 464955
+      nfiles: 4
+  study_cache@ho_chennai_2019:
+    cmd: python -m src.study.cache --dataset ho_chennai_2019
+    deps:
+    - path: configs
+      hash: md5
+      md5: 0b4fbf467a5945a1e75efa97fbb01e4d.dir
+      size: 2143
+      nfiles: 8
+    - path: data/processed/station_chennai.parquet
+      hash: md5
+      md5: f2707256c79263f6d40617c583edcb29
+      size: 541303
+    - path: src/features.py
+      hash: md5
+      md5: 37cd4ec140484e119a43ec33be5613e2
+      size: 4673
+    - path: src/models
+      hash: md5
+      md5: 16251a6f92a4438a79d38f7801e9c3f9.dir
+      size: 57954
+      nfiles: 16
+    - path: src/study/cache.py
+      hash: md5
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
+    - path: src/train.py
+      hash: md5
+      md5: 82a211e26a5dbb0378bb7a827046139a
+      size: 6774
+    params:
+      params.yaml:
+        forecast.horizon: 24
+        seed: 42
+        study.candidates:
+          snaive:
+            model: seasonal_naive
+            config: configs/seasonal_naive.yaml
+          sarima:
+            model: sarima
+            config: configs/sarima.yaml
+          xgb:
+            model: xgb
+            config: configs/xgb.yaml
+            set:
+              log_target: true
+          xgb_tuned:
+            model: xgb
+            config: configs/xgb_tuned.yaml
+          lstm:
+            model: lstm
+            config: configs/lstm.yaml
+            set:
+              num_layers: 2
+        study.dataset_candidates:
+          station_delhi:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_bengaluru:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_chennai:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
+        study.datasets:
+          cams: data/processed/pm25_hourly.parquet
+          station: data/processed/station_pm25_hourly.parquet
+          station_delhi: data/processed/station_delhi.parquet
+          station_bengaluru: data/processed/station_bengaluru.parquet
+          station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
+        study.lstm_threads: 4
+        study.max_window_days: 30
+        study.refit_every_days: 30
+        study.replay_days: 365
+    outs:
+    - path: data/study/ho_chennai_2019
+      hash: md5
+      md5: b64a424d897ba577b4aa940f6bd3df70.dir
+      size: 477909
+      nfiles: 4
+  study_cache@ho_hyderabad_2018:
+    cmd: python -m src.study.cache --dataset ho_hyderabad_2018
+    deps:
+    - path: configs
+      hash: md5
+      md5: 0b4fbf467a5945a1e75efa97fbb01e4d.dir
+      size: 2143
+      nfiles: 8
+    - path: data/processed/station_pm25_hourly.parquet
+      hash: md5
+      md5: 173140abde59a4162f30208c6e93e04e
+      size: 502658
+    - path: src/features.py
+      hash: md5
+      md5: 37cd4ec140484e119a43ec33be5613e2
+      size: 4673
+    - path: src/models
+      hash: md5
+      md5: 16251a6f92a4438a79d38f7801e9c3f9.dir
+      size: 57954
+      nfiles: 16
+    - path: src/study/cache.py
+      hash: md5
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
+    - path: src/train.py
+      hash: md5
+      md5: 82a211e26a5dbb0378bb7a827046139a
+      size: 6774
+    params:
+      params.yaml:
+        forecast.horizon: 24
+        seed: 42
+        study.candidates:
+          snaive:
+            model: seasonal_naive
+            config: configs/seasonal_naive.yaml
+          sarima:
+            model: sarima
+            config: configs/sarima.yaml
+          xgb:
+            model: xgb
+            config: configs/xgb.yaml
+            set:
+              log_target: true
+          xgb_tuned:
+            model: xgb
+            config: configs/xgb_tuned.yaml
+          lstm:
+            model: lstm
+            config: configs/lstm.yaml
+            set:
+              num_layers: 2
+        study.dataset_candidates:
+          station_delhi:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_bengaluru:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_chennai:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
+        study.datasets:
+          cams: data/processed/pm25_hourly.parquet
+          station: data/processed/station_pm25_hourly.parquet
+          station_delhi: data/processed/station_delhi.parquet
+          station_bengaluru: data/processed/station_bengaluru.parquet
+          station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
+        study.lstm_threads: 4
+        study.max_window_days: 30
+        study.refit_every_days: 30
+        study.replay_days: 365
+    outs:
+    - path: data/study/ho_hyderabad_2018
+      hash: md5
+      md5: c2074ad96bb6e9ab5743d0e68543edd2.dir
+      size: 394502
+      nfiles: 4
+  study_cache@ho_delhi_2018:
+    cmd: python -m src.study.cache --dataset ho_delhi_2018
+    deps:
+    - path: configs
+      hash: md5
+      md5: 0b4fbf467a5945a1e75efa97fbb01e4d.dir
+      size: 2143
+      nfiles: 8
+    - path: data/processed/station_delhi.parquet
+      hash: md5
+      md5: 4c4fd374c720bc12ed8743ed70ea8402
+      size: 616510
+    - path: src/features.py
+      hash: md5
+      md5: 37cd4ec140484e119a43ec33be5613e2
+      size: 4673
+    - path: src/models
+      hash: md5
+      md5: 16251a6f92a4438a79d38f7801e9c3f9.dir
+      size: 57954
+      nfiles: 16
+    - path: src/study/cache.py
+      hash: md5
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
+    - path: src/train.py
+      hash: md5
+      md5: 82a211e26a5dbb0378bb7a827046139a
+      size: 6774
+    params:
+      params.yaml:
+        forecast.horizon: 24
+        seed: 42
+        study.candidates:
+          snaive:
+            model: seasonal_naive
+            config: configs/seasonal_naive.yaml
+          sarima:
+            model: sarima
+            config: configs/sarima.yaml
+          xgb:
+            model: xgb
+            config: configs/xgb.yaml
+            set:
+              log_target: true
+          xgb_tuned:
+            model: xgb
+            config: configs/xgb_tuned.yaml
+          lstm:
+            model: lstm
+            config: configs/lstm.yaml
+            set:
+              num_layers: 2
+        study.dataset_candidates:
+          station_delhi:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_bengaluru:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_chennai:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
+        study.datasets:
+          cams: data/processed/pm25_hourly.parquet
+          station: data/processed/station_pm25_hourly.parquet
+          station_delhi: data/processed/station_delhi.parquet
+          station_bengaluru: data/processed/station_bengaluru.parquet
+          station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
+        study.lstm_threads: 4
+        study.max_window_days: 30
+        study.refit_every_days: 30
+        study.replay_days: 365
+    outs:
+    - path: data/study/ho_delhi_2018
+      hash: md5
+      md5: 5a10d3a26dcfe4acab507da7b9b3567e.dir
+      size: 500743
+      nfiles: 4
+  study_cache@ho_bengaluru_2018:
+    cmd: python -m src.study.cache --dataset ho_bengaluru_2018
+    deps:
+    - path: configs
+      hash: md5
+      md5: 0b4fbf467a5945a1e75efa97fbb01e4d.dir
+      size: 2143
+      nfiles: 8
+    - path: data/processed/station_bengaluru.parquet
+      hash: md5
+      md5: 9f26a76cab734f84dec7d0715d3c1f4a
+      size: 528056
+    - path: src/features.py
+      hash: md5
+      md5: 37cd4ec140484e119a43ec33be5613e2
+      size: 4673
+    - path: src/models
+      hash: md5
+      md5: 16251a6f92a4438a79d38f7801e9c3f9.dir
+      size: 57954
+      nfiles: 16
+    - path: src/study/cache.py
+      hash: md5
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
+    - path: src/train.py
+      hash: md5
+      md5: 82a211e26a5dbb0378bb7a827046139a
+      size: 6774
+    params:
+      params.yaml:
+        forecast.horizon: 24
+        seed: 42
+        study.candidates:
+          snaive:
+            model: seasonal_naive
+            config: configs/seasonal_naive.yaml
+          sarima:
+            model: sarima
+            config: configs/sarima.yaml
+          xgb:
+            model: xgb
+            config: configs/xgb.yaml
+            set:
+              log_target: true
+          xgb_tuned:
+            model: xgb
+            config: configs/xgb_tuned.yaml
+          lstm:
+            model: lstm
+            config: configs/lstm.yaml
+            set:
+              num_layers: 2
+        study.dataset_candidates:
+          station_delhi:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_bengaluru:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_chennai:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
+        study.datasets:
+          cams: data/processed/pm25_hourly.parquet
+          station: data/processed/station_pm25_hourly.parquet
+          station_delhi: data/processed/station_delhi.parquet
+          station_bengaluru: data/processed/station_bengaluru.parquet
+          station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
+        study.lstm_threads: 4
+        study.max_window_days: 30
+        study.refit_every_days: 30
+        study.replay_days: 365
+    outs:
+    - path: data/study/ho_bengaluru_2018
+      hash: md5
+      md5: 7db36c773bfc8fcc7b7e0b6bbeefde3b.dir
+      size: 440812
+      nfiles: 4
+  study_cache@ho_chennai_2018:
+    cmd: python -m src.study.cache --dataset ho_chennai_2018
+    deps:
+    - path: configs
+      hash: md5
+      md5: 0b4fbf467a5945a1e75efa97fbb01e4d.dir
+      size: 2143
+      nfiles: 8
+    - path: data/processed/station_chennai.parquet
+      hash: md5
+      md5: f2707256c79263f6d40617c583edcb29
+      size: 541303
+    - path: src/features.py
+      hash: md5
+      md5: 37cd4ec140484e119a43ec33be5613e2
+      size: 4673
+    - path: src/models
+      hash: md5
+      md5: 16251a6f92a4438a79d38f7801e9c3f9.dir
+      size: 57954
+      nfiles: 16
+    - path: src/study/cache.py
+      hash: md5
+      md5: 033f0c77ef71e9a5ab0e1965122ecab8
+      size: 7215
+    - path: src/train.py
+      hash: md5
+      md5: 82a211e26a5dbb0378bb7a827046139a
+      size: 6774
+    params:
+      params.yaml:
+        forecast.horizon: 24
+        seed: 42
+        study.candidates:
+          snaive:
+            model: seasonal_naive
+            config: configs/seasonal_naive.yaml
+          sarima:
+            model: sarima
+            config: configs/sarima.yaml
+          xgb:
+            model: xgb
+            config: configs/xgb.yaml
+            set:
+              log_target: true
+          xgb_tuned:
+            model: xgb
+            config: configs/xgb_tuned.yaml
+          lstm:
+            model: lstm
+            config: configs/lstm.yaml
+            set:
+              num_layers: 2
+        study.dataset_candidates:
+          station_delhi:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_bengaluru:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          station_chennai:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2019:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_hyderabad_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_delhi_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_bengaluru_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+          ho_chennai_2018:
+          - snaive
+          - sarima
+          - xgb
+          - xgb_tuned
+        study.dataset_end:
+          ho_hyderabad_2019: 2019-06-01 23:00
+          ho_delhi_2019: 2019-06-01 23:00
+          ho_bengaluru_2019: 2019-06-01 23:00
+          ho_chennai_2019: 2019-06-01 23:00
+          ho_hyderabad_2018: 2018-06-01 23:00
+          ho_delhi_2018: 2018-06-01 23:00
+          ho_bengaluru_2018: 2018-06-01 23:00
+          ho_chennai_2018: 2018-06-01 23:00
+        study.datasets:
+          cams: data/processed/pm25_hourly.parquet
+          station: data/processed/station_pm25_hourly.parquet
+          station_delhi: data/processed/station_delhi.parquet
+          station_bengaluru: data/processed/station_bengaluru.parquet
+          station_chennai: data/processed/station_chennai.parquet
+          ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2019: data/processed/station_delhi.parquet
+          ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+          ho_chennai_2019: data/processed/station_chennai.parquet
+          ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+          ho_delhi_2018: data/processed/station_delhi.parquet
+          ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+          ho_chennai_2018: data/processed/station_chennai.parquet
+        study.lstm_threads: 4
+        study.max_window_days: 30
+        study.refit_every_days: 30
+        study.replay_days: 365
+    outs:
+    - path: data/study/ho_chennai_2018
+      hash: md5
+      md5: 6846cda64a3a6977e3bac15b4d5d0ae5.dir
+      size: 480273
+      nfiles: 4
+  study_replay@ho_hyderabad_2019:
+    cmd: python -m src.study.replay --replay ho_hyderabad_2019
+    deps:
+    - path: data/processed/station_pm25_hourly.parquet
+      hash: md5
+      md5: 173140abde59a4162f30208c6e93e04e
+      size: 502658
+    - path: data/study/ho_hyderabad_2019
+      hash: md5
+      md5: b00ca76a27315250d3543a6a053d374f.dir
+      size: 403854
+      nfiles: 4
+    - path: src/promote.py
+      hash: md5
+      md5: 7269961881aa2df606fc47da070235e7
+      size: 15414
+    - path: src/study/policies.py
+      hash: md5
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
+    - path: src/study/replay.py
+      hash: md5
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
+    - path: src/study/stats.py
+      hash: md5
+      md5: 8d5b1e3f4065bfc120f2f2953409471b
+      size: 2274
+    params:
+      params.yaml:
+        seed: 42
+        study:
+          datasets:
+            cams: data/processed/pm25_hourly.parquet
+            station: data/processed/station_pm25_hourly.parquet
+            station_delhi: data/processed/station_delhi.parquet
+            station_bengaluru: data/processed/station_bengaluru.parquet
+            station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
+          dataset_candidates:
+            station_delhi:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_bengaluru:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+          replays:
+            cams:
+              cache: cams
+            station:
+              cache: station
+            station_nolstm:
+              cache: station
+              candidates:
+              - snaive
+              - sarima
+              - xgb
+              - xgb_tuned
+            station_delhi:
+              cache: station_delhi
+            station_bengaluru:
+              cache: station_bengaluru
+            station_chennai:
+              cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
+          lstm_threads: 4
+          replay_days: 365
+          max_window_days: 30
+          refit_every_days: 30
+          decide_every_days: 7
+          n_decisions: 52
+          candidates:
+            snaive:
+              model: seasonal_naive
+              config: configs/seasonal_naive.yaml
+            sarima:
+              model: sarima
+              config: configs/sarima.yaml
+            xgb:
+              model: xgb
+              config: configs/xgb.yaml
+              set:
+                log_target: true
+            xgb_tuned:
+              model: xgb
+              config: configs/xgb_tuned.yaml
+            lstm:
+              model: lstm
+              config: configs/lstm.yaml
+              set:
+                num_layers: 2
+          derived:
+            ensemble:
+            - xgb_tuned
+            - sarima
+          thresholds:
+          - 0.0
+          - 0.01
+          - 0.02
+          - 0.05
+          - 0.1
+          windows:
+          - 7
+          - 14
+          - 30
+          dm_alpha: 0.05
+          min_valid_fraction: 0.5
+          init_window_days: 30
+          bootstrap_n: 2000
+    outs:
+    - path: reports/study/ho_hyderabad_2019/results.json
+      hash: md5
+      md5: 47e968b8af230a7819ee8034bedaac29
+      size: 86043
+    - path: reports/study/ho_hyderabad_2019/summary.csv
+      hash: md5
+      md5: d7593b218fabb5dbdd211c289d285afc
+      size: 1419
+  study_replay@ho_delhi_2019:
+    cmd: python -m src.study.replay --replay ho_delhi_2019
+    deps:
+    - path: data/processed/station_delhi.parquet
+      hash: md5
+      md5: 4c4fd374c720bc12ed8743ed70ea8402
+      size: 616510
+    - path: data/study/ho_delhi_2019
+      hash: md5
+      md5: b4fe42b4c46bac70a42764704ec24395.dir
+      size: 523397
+      nfiles: 4
+    - path: src/promote.py
+      hash: md5
+      md5: 7269961881aa2df606fc47da070235e7
+      size: 15414
+    - path: src/study/policies.py
+      hash: md5
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
+    - path: src/study/replay.py
+      hash: md5
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
+    - path: src/study/stats.py
+      hash: md5
+      md5: 8d5b1e3f4065bfc120f2f2953409471b
+      size: 2274
+    params:
+      params.yaml:
+        seed: 42
+        study:
+          datasets:
+            cams: data/processed/pm25_hourly.parquet
+            station: data/processed/station_pm25_hourly.parquet
+            station_delhi: data/processed/station_delhi.parquet
+            station_bengaluru: data/processed/station_bengaluru.parquet
+            station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
+          dataset_candidates:
+            station_delhi:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_bengaluru:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+          replays:
+            cams:
+              cache: cams
+            station:
+              cache: station
+            station_nolstm:
+              cache: station
+              candidates:
+              - snaive
+              - sarima
+              - xgb
+              - xgb_tuned
+            station_delhi:
+              cache: station_delhi
+            station_bengaluru:
+              cache: station_bengaluru
+            station_chennai:
+              cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
+          lstm_threads: 4
+          replay_days: 365
+          max_window_days: 30
+          refit_every_days: 30
+          decide_every_days: 7
+          n_decisions: 52
+          candidates:
+            snaive:
+              model: seasonal_naive
+              config: configs/seasonal_naive.yaml
+            sarima:
+              model: sarima
+              config: configs/sarima.yaml
+            xgb:
+              model: xgb
+              config: configs/xgb.yaml
+              set:
+                log_target: true
+            xgb_tuned:
+              model: xgb
+              config: configs/xgb_tuned.yaml
+            lstm:
+              model: lstm
+              config: configs/lstm.yaml
+              set:
+                num_layers: 2
+          derived:
+            ensemble:
+            - xgb_tuned
+            - sarima
+          thresholds:
+          - 0.0
+          - 0.01
+          - 0.02
+          - 0.05
+          - 0.1
+          windows:
+          - 7
+          - 14
+          - 30
+          dm_alpha: 0.05
+          min_valid_fraction: 0.5
+          init_window_days: 30
+          bootstrap_n: 2000
+    outs:
+    - path: reports/study/ho_delhi_2019/results.json
+      hash: md5
+      md5: 400fd4bba7ca05a6d8715dd8d51df735
+      size: 83539
+    - path: reports/study/ho_delhi_2019/summary.csv
+      hash: md5
+      md5: fae4bffd9dd9b05d8430756e43ee05a3
+      size: 1452
+  study_replay@ho_bengaluru_2019:
+    cmd: python -m src.study.replay --replay ho_bengaluru_2019
+    deps:
+    - path: data/processed/station_bengaluru.parquet
+      hash: md5
+      md5: 9f26a76cab734f84dec7d0715d3c1f4a
+      size: 528056
+    - path: data/study/ho_bengaluru_2019
+      hash: md5
+      md5: 0466bf79001a7dd7cd303130d3cd9343.dir
+      size: 464955
+      nfiles: 4
+    - path: src/promote.py
+      hash: md5
+      md5: 7269961881aa2df606fc47da070235e7
+      size: 15414
+    - path: src/study/policies.py
+      hash: md5
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
+    - path: src/study/replay.py
+      hash: md5
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
+    - path: src/study/stats.py
+      hash: md5
+      md5: 8d5b1e3f4065bfc120f2f2953409471b
+      size: 2274
+    params:
+      params.yaml:
+        seed: 42
+        study:
+          datasets:
+            cams: data/processed/pm25_hourly.parquet
+            station: data/processed/station_pm25_hourly.parquet
+            station_delhi: data/processed/station_delhi.parquet
+            station_bengaluru: data/processed/station_bengaluru.parquet
+            station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
+          dataset_candidates:
+            station_delhi:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_bengaluru:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+          replays:
+            cams:
+              cache: cams
+            station:
+              cache: station
+            station_nolstm:
+              cache: station
+              candidates:
+              - snaive
+              - sarima
+              - xgb
+              - xgb_tuned
+            station_delhi:
+              cache: station_delhi
+            station_bengaluru:
+              cache: station_bengaluru
+            station_chennai:
+              cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
+          lstm_threads: 4
+          replay_days: 365
+          max_window_days: 30
+          refit_every_days: 30
+          decide_every_days: 7
+          n_decisions: 52
+          candidates:
+            snaive:
+              model: seasonal_naive
+              config: configs/seasonal_naive.yaml
+            sarima:
+              model: sarima
+              config: configs/sarima.yaml
+            xgb:
+              model: xgb
+              config: configs/xgb.yaml
+              set:
+                log_target: true
+            xgb_tuned:
+              model: xgb
+              config: configs/xgb_tuned.yaml
+            lstm:
+              model: lstm
+              config: configs/lstm.yaml
+              set:
+                num_layers: 2
+          derived:
+            ensemble:
+            - xgb_tuned
+            - sarima
+          thresholds:
+          - 0.0
+          - 0.01
+          - 0.02
+          - 0.05
+          - 0.1
+          windows:
+          - 7
+          - 14
+          - 30
+          dm_alpha: 0.05
+          min_valid_fraction: 0.5
+          init_window_days: 30
+          bootstrap_n: 2000
+    outs:
+    - path: reports/study/ho_bengaluru_2019/results.json
+      hash: md5
+      md5: b9b24b2debcc02a0dc7ff3c24805f331
+      size: 76765
+    - path: reports/study/ho_bengaluru_2019/summary.csv
+      hash: md5
+      md5: a658c70616c9adcf57237317e584d944
+      size: 1426
+  study_replay@ho_chennai_2019:
+    cmd: python -m src.study.replay --replay ho_chennai_2019
+    deps:
+    - path: data/processed/station_chennai.parquet
+      hash: md5
+      md5: f2707256c79263f6d40617c583edcb29
+      size: 541303
+    - path: data/study/ho_chennai_2019
+      hash: md5
+      md5: b64a424d897ba577b4aa940f6bd3df70.dir
+      size: 477909
+      nfiles: 4
+    - path: src/promote.py
+      hash: md5
+      md5: 7269961881aa2df606fc47da070235e7
+      size: 15414
+    - path: src/study/policies.py
+      hash: md5
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
+    - path: src/study/replay.py
+      hash: md5
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
+    - path: src/study/stats.py
+      hash: md5
+      md5: 8d5b1e3f4065bfc120f2f2953409471b
+      size: 2274
+    params:
+      params.yaml:
+        seed: 42
+        study:
+          datasets:
+            cams: data/processed/pm25_hourly.parquet
+            station: data/processed/station_pm25_hourly.parquet
+            station_delhi: data/processed/station_delhi.parquet
+            station_bengaluru: data/processed/station_bengaluru.parquet
+            station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
+          dataset_candidates:
+            station_delhi:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_bengaluru:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+          replays:
+            cams:
+              cache: cams
+            station:
+              cache: station
+            station_nolstm:
+              cache: station
+              candidates:
+              - snaive
+              - sarima
+              - xgb
+              - xgb_tuned
+            station_delhi:
+              cache: station_delhi
+            station_bengaluru:
+              cache: station_bengaluru
+            station_chennai:
+              cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
+          lstm_threads: 4
+          replay_days: 365
+          max_window_days: 30
+          refit_every_days: 30
+          decide_every_days: 7
+          n_decisions: 52
+          candidates:
+            snaive:
+              model: seasonal_naive
+              config: configs/seasonal_naive.yaml
+            sarima:
+              model: sarima
+              config: configs/sarima.yaml
+            xgb:
+              model: xgb
+              config: configs/xgb.yaml
+              set:
+                log_target: true
+            xgb_tuned:
+              model: xgb
+              config: configs/xgb_tuned.yaml
+            lstm:
+              model: lstm
+              config: configs/lstm.yaml
+              set:
+                num_layers: 2
+          derived:
+            ensemble:
+            - xgb_tuned
+            - sarima
+          thresholds:
+          - 0.0
+          - 0.01
+          - 0.02
+          - 0.05
+          - 0.1
+          windows:
+          - 7
+          - 14
+          - 30
+          dm_alpha: 0.05
+          min_valid_fraction: 0.5
+          init_window_days: 30
+          bootstrap_n: 2000
+    outs:
+    - path: reports/study/ho_chennai_2019/results.json
+      hash: md5
+      md5: 46b0b51e67f2722a2834d5c41eedfc95
+      size: 83192
+    - path: reports/study/ho_chennai_2019/summary.csv
+      hash: md5
+      md5: 0325224c7359f17c5f715f2cb9a1090c
+      size: 1440
+  study_replay@ho_hyderabad_2018:
+    cmd: python -m src.study.replay --replay ho_hyderabad_2018
+    deps:
+    - path: data/processed/station_pm25_hourly.parquet
+      hash: md5
+      md5: 173140abde59a4162f30208c6e93e04e
+      size: 502658
+    - path: data/study/ho_hyderabad_2018
+      hash: md5
+      md5: c2074ad96bb6e9ab5743d0e68543edd2.dir
+      size: 394502
+      nfiles: 4
+    - path: src/promote.py
+      hash: md5
+      md5: 7269961881aa2df606fc47da070235e7
+      size: 15414
+    - path: src/study/policies.py
+      hash: md5
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
+    - path: src/study/replay.py
+      hash: md5
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
+    - path: src/study/stats.py
+      hash: md5
+      md5: 8d5b1e3f4065bfc120f2f2953409471b
+      size: 2274
+    params:
+      params.yaml:
+        seed: 42
+        study:
+          datasets:
+            cams: data/processed/pm25_hourly.parquet
+            station: data/processed/station_pm25_hourly.parquet
+            station_delhi: data/processed/station_delhi.parquet
+            station_bengaluru: data/processed/station_bengaluru.parquet
+            station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
+          dataset_candidates:
+            station_delhi:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_bengaluru:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+          replays:
+            cams:
+              cache: cams
+            station:
+              cache: station
+            station_nolstm:
+              cache: station
+              candidates:
+              - snaive
+              - sarima
+              - xgb
+              - xgb_tuned
+            station_delhi:
+              cache: station_delhi
+            station_bengaluru:
+              cache: station_bengaluru
+            station_chennai:
+              cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
+          lstm_threads: 4
+          replay_days: 365
+          max_window_days: 30
+          refit_every_days: 30
+          decide_every_days: 7
+          n_decisions: 52
+          candidates:
+            snaive:
+              model: seasonal_naive
+              config: configs/seasonal_naive.yaml
+            sarima:
+              model: sarima
+              config: configs/sarima.yaml
+            xgb:
+              model: xgb
+              config: configs/xgb.yaml
+              set:
+                log_target: true
+            xgb_tuned:
+              model: xgb
+              config: configs/xgb_tuned.yaml
+            lstm:
+              model: lstm
+              config: configs/lstm.yaml
+              set:
+                num_layers: 2
+          derived:
+            ensemble:
+            - xgb_tuned
+            - sarima
+          thresholds:
+          - 0.0
+          - 0.01
+          - 0.02
+          - 0.05
+          - 0.1
+          windows:
+          - 7
+          - 14
+          - 30
+          dm_alpha: 0.05
+          min_valid_fraction: 0.5
+          init_window_days: 30
+          bootstrap_n: 2000
+    outs:
+    - path: reports/study/ho_hyderabad_2018/results.json
+      hash: md5
+      md5: 52987e7307eb722e2d4d191de8df7c0c
+      size: 87687
+    - path: reports/study/ho_hyderabad_2018/summary.csv
+      hash: md5
+      md5: ae1c759cf5fd157c9ae3be63ce5a7d27
+      size: 1445
+  study_replay@ho_delhi_2018:
+    cmd: python -m src.study.replay --replay ho_delhi_2018
+    deps:
+    - path: data/processed/station_delhi.parquet
+      hash: md5
+      md5: 4c4fd374c720bc12ed8743ed70ea8402
+      size: 616510
+    - path: data/study/ho_delhi_2018
+      hash: md5
+      md5: 5a10d3a26dcfe4acab507da7b9b3567e.dir
+      size: 500743
+      nfiles: 4
+    - path: src/promote.py
+      hash: md5
+      md5: 7269961881aa2df606fc47da070235e7
+      size: 15414
+    - path: src/study/policies.py
+      hash: md5
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
+    - path: src/study/replay.py
+      hash: md5
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
+    - path: src/study/stats.py
+      hash: md5
+      md5: 8d5b1e3f4065bfc120f2f2953409471b
+      size: 2274
+    params:
+      params.yaml:
+        seed: 42
+        study:
+          datasets:
+            cams: data/processed/pm25_hourly.parquet
+            station: data/processed/station_pm25_hourly.parquet
+            station_delhi: data/processed/station_delhi.parquet
+            station_bengaluru: data/processed/station_bengaluru.parquet
+            station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
+          dataset_candidates:
+            station_delhi:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_bengaluru:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+          replays:
+            cams:
+              cache: cams
+            station:
+              cache: station
+            station_nolstm:
+              cache: station
+              candidates:
+              - snaive
+              - sarima
+              - xgb
+              - xgb_tuned
+            station_delhi:
+              cache: station_delhi
+            station_bengaluru:
+              cache: station_bengaluru
+            station_chennai:
+              cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
+          lstm_threads: 4
+          replay_days: 365
+          max_window_days: 30
+          refit_every_days: 30
+          decide_every_days: 7
+          n_decisions: 52
+          candidates:
+            snaive:
+              model: seasonal_naive
+              config: configs/seasonal_naive.yaml
+            sarima:
+              model: sarima
+              config: configs/sarima.yaml
+            xgb:
+              model: xgb
+              config: configs/xgb.yaml
+              set:
+                log_target: true
+            xgb_tuned:
+              model: xgb
+              config: configs/xgb_tuned.yaml
+            lstm:
+              model: lstm
+              config: configs/lstm.yaml
+              set:
+                num_layers: 2
+          derived:
+            ensemble:
+            - xgb_tuned
+            - sarima
+          thresholds:
+          - 0.0
+          - 0.01
+          - 0.02
+          - 0.05
+          - 0.1
+          windows:
+          - 7
+          - 14
+          - 30
+          dm_alpha: 0.05
+          min_valid_fraction: 0.5
+          init_window_days: 30
+          bootstrap_n: 2000
+    outs:
+    - path: reports/study/ho_delhi_2018/results.json
+      hash: md5
+      md5: 44503c956c2946f7c395ee170570c8b9
+      size: 89478
+    - path: reports/study/ho_delhi_2018/summary.csv
+      hash: md5
+      md5: 1150984b42618938ae2f857716fa93de
+      size: 1454
+  study_replay@ho_bengaluru_2018:
+    cmd: python -m src.study.replay --replay ho_bengaluru_2018
+    deps:
+    - path: data/processed/station_bengaluru.parquet
+      hash: md5
+      md5: 9f26a76cab734f84dec7d0715d3c1f4a
+      size: 528056
+    - path: data/study/ho_bengaluru_2018
+      hash: md5
+      md5: 7db36c773bfc8fcc7b7e0b6bbeefde3b.dir
+      size: 440812
+      nfiles: 4
+    - path: src/promote.py
+      hash: md5
+      md5: 7269961881aa2df606fc47da070235e7
+      size: 15414
+    - path: src/study/policies.py
+      hash: md5
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
+    - path: src/study/replay.py
+      hash: md5
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
+    - path: src/study/stats.py
+      hash: md5
+      md5: 8d5b1e3f4065bfc120f2f2953409471b
+      size: 2274
+    params:
+      params.yaml:
+        seed: 42
+        study:
+          datasets:
+            cams: data/processed/pm25_hourly.parquet
+            station: data/processed/station_pm25_hourly.parquet
+            station_delhi: data/processed/station_delhi.parquet
+            station_bengaluru: data/processed/station_bengaluru.parquet
+            station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
+          dataset_candidates:
+            station_delhi:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_bengaluru:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+          replays:
+            cams:
+              cache: cams
+            station:
+              cache: station
+            station_nolstm:
+              cache: station
+              candidates:
+              - snaive
+              - sarima
+              - xgb
+              - xgb_tuned
+            station_delhi:
+              cache: station_delhi
+            station_bengaluru:
+              cache: station_bengaluru
+            station_chennai:
+              cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
+          lstm_threads: 4
+          replay_days: 365
+          max_window_days: 30
+          refit_every_days: 30
+          decide_every_days: 7
+          n_decisions: 52
+          candidates:
+            snaive:
+              model: seasonal_naive
+              config: configs/seasonal_naive.yaml
+            sarima:
+              model: sarima
+              config: configs/sarima.yaml
+            xgb:
+              model: xgb
+              config: configs/xgb.yaml
+              set:
+                log_target: true
+            xgb_tuned:
+              model: xgb
+              config: configs/xgb_tuned.yaml
+            lstm:
+              model: lstm
+              config: configs/lstm.yaml
+              set:
+                num_layers: 2
+          derived:
+            ensemble:
+            - xgb_tuned
+            - sarima
+          thresholds:
+          - 0.0
+          - 0.01
+          - 0.02
+          - 0.05
+          - 0.1
+          windows:
+          - 7
+          - 14
+          - 30
+          dm_alpha: 0.05
+          min_valid_fraction: 0.5
+          init_window_days: 30
+          bootstrap_n: 2000
+    outs:
+    - path: reports/study/ho_bengaluru_2018/results.json
+      hash: md5
+      md5: c003394aa3475d6f333b160dbf4eae92
+      size: 94189
+    - path: reports/study/ho_bengaluru_2018/summary.csv
+      hash: md5
+      md5: 84ef248518b7e20744c362deb7c388da
+      size: 1437
+  study_replay@ho_chennai_2018:
+    cmd: python -m src.study.replay --replay ho_chennai_2018
+    deps:
+    - path: data/processed/station_chennai.parquet
+      hash: md5
+      md5: f2707256c79263f6d40617c583edcb29
+      size: 541303
+    - path: data/study/ho_chennai_2018
+      hash: md5
+      md5: 6846cda64a3a6977e3bac15b4d5d0ae5.dir
+      size: 480273
+      nfiles: 4
+    - path: src/promote.py
+      hash: md5
+      md5: 7269961881aa2df606fc47da070235e7
+      size: 15414
+    - path: src/study/policies.py
+      hash: md5
+      md5: 36150ecd7e1397b4d3f0f37df65dbbc5
+      size: 3528
+    - path: src/study/replay.py
+      hash: md5
+      md5: 3ab5ac7023d10c47a23b859d135061a5
+      size: 9063
+    - path: src/study/stats.py
+      hash: md5
+      md5: 8d5b1e3f4065bfc120f2f2953409471b
+      size: 2274
+    params:
+      params.yaml:
+        seed: 42
+        study:
+          datasets:
+            cams: data/processed/pm25_hourly.parquet
+            station: data/processed/station_pm25_hourly.parquet
+            station_delhi: data/processed/station_delhi.parquet
+            station_bengaluru: data/processed/station_bengaluru.parquet
+            station_chennai: data/processed/station_chennai.parquet
+            ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2019: data/processed/station_delhi.parquet
+            ho_bengaluru_2019: data/processed/station_bengaluru.parquet
+            ho_chennai_2019: data/processed/station_chennai.parquet
+            ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet
+            ho_delhi_2018: data/processed/station_delhi.parquet
+            ho_bengaluru_2018: data/processed/station_bengaluru.parquet
+            ho_chennai_2018: data/processed/station_chennai.parquet
+          dataset_end:
+            ho_hyderabad_2019: 2019-06-01 23:00
+            ho_delhi_2019: 2019-06-01 23:00
+            ho_bengaluru_2019: 2019-06-01 23:00
+            ho_chennai_2019: 2019-06-01 23:00
+            ho_hyderabad_2018: 2018-06-01 23:00
+            ho_delhi_2018: 2018-06-01 23:00
+            ho_bengaluru_2018: 2018-06-01 23:00
+            ho_chennai_2018: 2018-06-01 23:00
+          dataset_candidates:
+            station_delhi:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_bengaluru:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2019:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_hyderabad_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_delhi_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_bengaluru_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            ho_chennai_2018:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+          replays:
+            cams:
+              cache: cams
+            station:
+              cache: station
+            station_nolstm:
+              cache: station
+              candidates:
+              - snaive
+              - sarima
+              - xgb
+              - xgb_tuned
+            station_delhi:
+              cache: station_delhi
+            station_bengaluru:
+              cache: station_bengaluru
+            station_chennai:
+              cache: station_chennai
+            ho_hyderabad_2019:
+              cache: ho_hyderabad_2019
+            ho_delhi_2019:
+              cache: ho_delhi_2019
+            ho_bengaluru_2019:
+              cache: ho_bengaluru_2019
+            ho_chennai_2019:
+              cache: ho_chennai_2019
+            ho_hyderabad_2018:
+              cache: ho_hyderabad_2018
+            ho_delhi_2018:
+              cache: ho_delhi_2018
+            ho_bengaluru_2018:
+              cache: ho_bengaluru_2018
+            ho_chennai_2018:
+              cache: ho_chennai_2018
+          lstm_threads: 4
+          replay_days: 365
+          max_window_days: 30
+          refit_every_days: 30
+          decide_every_days: 7
+          n_decisions: 52
+          candidates:
+            snaive:
+              model: seasonal_naive
+              config: configs/seasonal_naive.yaml
+            sarima:
+              model: sarima
+              config: configs/sarima.yaml
+            xgb:
+              model: xgb
+              config: configs/xgb.yaml
+              set:
+                log_target: true
+            xgb_tuned:
+              model: xgb
+              config: configs/xgb_tuned.yaml
+            lstm:
+              model: lstm
+              config: configs/lstm.yaml
+              set:
+                num_layers: 2
+          derived:
+            ensemble:
+            - xgb_tuned
+            - sarima
+          thresholds:
+          - 0.0
+          - 0.01
+          - 0.02
+          - 0.05
+          - 0.1
+          windows:
+          - 7
+          - 14
+          - 30
+          dm_alpha: 0.05
+          min_valid_fraction: 0.5
+          init_window_days: 30
+          bootstrap_n: 2000
+    outs:
+    - path: reports/study/ho_chennai_2018/results.json
+      hash: md5
+      md5: c8be0d595a082cae45e9de7094df4b0d
+      size: 80255
+    - path: reports/study/ho_chennai_2018/summary.csv
+      hash: md5
+      md5: 60ed68adf2d36d4f61d332cb46301ab0
+      size: 1425

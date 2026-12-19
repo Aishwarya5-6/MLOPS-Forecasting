@@ -139,5 +139,154 @@
  },
  "controls": [
   "station_nolstm"
- ]
+ ],
+ "heldout": {
+  "per_replay": {
+   "ho_hyderabad_2019": {
+    "H4": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H5": {
+     "7": false,
+     "14": true,
+     "30": false
+    },
+    "H6": {
+     "7": true,
+     "30": false
+    }
+   },
+   "ho_delhi_2019": {
+    "H4": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H5": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H6": {
+     "7": true,
+     "30": true
+    }
+   },
+   "ho_bengaluru_2019": {
+    "H4": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H5": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H6": {
+     "7": true,
+     "30": true
+    }
+   },
+   "ho_chennai_2019": {
+    "H4": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H5": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H6": {
+     "7": true,
+     "30": true
+    }
+   },
+   "ho_hyderabad_2018": {
+    "H4": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H5": {
+     "7": true,
+     "14": true,
+     "30": false
+    },
+    "H6": {
+     "7": true,
+     "30": true
+    }
+   },
+   "ho_delhi_2018": {
+    "H4": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H5": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H6": {
+     "7": true,
+     "30": true
+    }
+   },
+   "ho_bengaluru_2018": {
+    "H4": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H5": {
+     "7": false,
+     "14": true,
+     "30": true
+    },
+    "H6": {
+     "7": true,
+     "30": true
+    }
+   },
+   "ho_chennai_2018": {
+    "H4": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H5": {
+     "7": true,
+     "14": true,
+     "30": true
+    },
+    "H6": {
+     "7": true,
+     "30": true
+    }
+   }
+  },
+  "summary": {
+   "H4": {
+    "holds": 24,
+    "cells": 24,
+    "supported": true
+   },
+   "H5": {
+    "holds": 20,
+    "cells": 24,
+    "supported": true
+   },
+   "H6": {
+    "holds": 15,
+    "cells": 16,
+    "supported": true
+   }
+  }
+ }
 }

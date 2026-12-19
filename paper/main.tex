@@ -48,7 +48,9 @@ with a 30-day window cut swaps to \R{range/tau5/30/swaps} a year while changing 
 only \R{range/tau5/30/rel_tau0_pct}. The pre-registered hypotheses that thresholds (H1) and longer
 windows (H3) reduce harmful swaps held in \R{H1/holds}/\R{H1/cells} and \R{H3/holds}/\R{H3/cells}
 settings; the hypothesis that a DM test beats fixed thresholds (H2) held in only
-\R{H2/holds}/\R{H2/cells}.
+\R{H2/holds}/\R{H2/cells}. On eight held-out city-years, these findings replicated, and a
+parameter-free selection-adjusted threshold specified in advance made \R{ho/sat/30/harmful_sum}
+harmful swaps in total, against \R{ho/tau0/30/harmful_sum} for \(\tau=0\).
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -84,6 +86,9 @@ and the accuracy of the model actually deployed?} Our contributions are:
   \item A pre-registered comparison of seven rules and three validation windows on reanalysis
         data and station data from four cities, with block-bootstrap intervals and DM tests on
         deployed accuracy.
+  \item A parameter-free, selection-adjusted promotion threshold derived from the pool-size
+        effect, specified in advance and tested, together with the main findings, on eight
+        held-out city-years that no earlier analysis had used.
 \end{enumerate}
 The short answer: most automatic swaps are noise, and their number grows with the number of
 candidates, as selection bias predicts; a 2\% threshold on a month of validation data removes most
@@ -260,8 +265,10 @@ bootstrap interval that H2's criterion requires but the first analysis script di
 we report the no-LSTM control separately rather than as an extra dataset (counting it would give
 H1 \R{H1/holds_all}/\R{H1/cells_all}, H2 \R{H2/holds_all}/\R{H2/cells_all}, H3
 \R{H3/holds_all}/\R{H3/cells_all}); and we replaced one figure with paired differences. No policy,
-metric, criterion, dataset or candidate changed. Each hypothesis is scored mechanically in every
-(dataset, \(V\)) cell:
+metric, criterion, dataset or candidate changed. Two later additions were also specified in the
+protocol before being run: exploratory analyses (D3) and a new threshold rule with its own
+hypotheses, tested only on held-out years (D4, Sec.~\ref{sec:sat}). Each hypothesis is scored
+mechanically in every (dataset, \(V\)) cell:
 \begin{itemize}
   \item \textbf{H1}: \(\tau=0\) makes more harmful swaps than both \(\tau=2\%\) and \(\tau=5\%\),
         and \(\tau=2\%\) is not significantly less accurate than \(\tau=0\).
@@ -399,6 +406,55 @@ to selection, consistent with the forecast-combination literature~\cite{timmerma
 but it was not uniformly better: on Delhi it was \R{e2/station_delhi/C-inv@V30/tau0@V30/rel}
 versus \(\tau=0\).
 
+\subsection{A Selection-Adjusted Threshold, Tested on Held-Out Years}
+\label{sec:sat}
+The pool-size effect suggests making the threshold depend on how many challengers compete.
+\textbf{SAT} (selection-adjusted threshold) promotes only if the challenger's relative RMSE
+improvement exceeds \((e_m+1)\,\sigma_{\text{rel}}\), where \(m=K-1\) is the number of challengers,
+\(e_m\) is the expected maximum of \(m\) independent standard normal variables, and
+\(\sigma_{\text{rel}}\) is the standard error of a relative RMSE difference, estimated from the
+day-to-day variation of the candidates' loss differences in the validation window. The term
+\(e_m\sigma_{\text{rel}}\) is the optimistic bias expected from picking the best of \(m\) equally
+good challengers; the extra \(\sigma_{\text{rel}}\) is a one-standard-error margin in the spirit of
+the classic model-selection rule~\cite{breiman1984,hastie2009}. SAT has no tunable parameter: it
+grows with the pool size and shrinks with longer or less noisy windows.
+
+\textbf{Held-out test.} The rule and three hypotheses were fixed in the protocol (D4) before any
+held-out data were replayed. The test data are the two years \emph{before} the original CPCB replay
+for each of the four cities (eight city-years, 2017--2019, five candidates), which no earlier
+analysis had used. Scored in every (city-year, \(V\)) cell, SAT made fewer harmful swaps than
+\(\tau=0\) in \R{H4/holds}/\R{H4/cells} cells (H4); it was not significantly less accurate than
+\(\tau=2\%\) in \R{H5/holds}/\R{H5/cells} (H5); and its harmful swaps grew no faster with the pool
+size than those of \(\tau=2\%\) in \R{H6/holds}/\R{H6/cells} (H6, Fig.~\ref{fig:pool-ho}). All three
+are supported.
+
+\textbf{What SAT does, and does not, buy.} With \(V=30\), SAT made \R{ho/sat/30/swaps} swaps per
+year and \R{ho/sat/30/harmful_sum} harmful swaps in total across the eight held-out years, against
+\R{ho/tau0/30/harmful_sum} for \(\tau=0\) and \R{ho/tau2/30/harmful_sum} for \(\tau=2\%\)
+(Table~\ref{tab:heldout}). This stability comes from switching rarely: SAT never switched in
+\R{ho/sat/30/zero_swaps} of the eight years, so its accuracy follows the initial model, ranging
+from \R{ho/sat/30/rel_tau0} relative to \(\tau=0\), and it was significantly less accurate than
+\(\tau=2\%\) in \R{ho/sat/30/sigworse_tau2} of eight city-years. H5's criterion (the interval
+includes zero) is lenient, so we read SAT as a \emph{stability-first} rule, not as a replacement
+for a small fixed threshold.
+
+\textbf{The main findings replicate.} On the same held-out years, \(\tau=0\) with \(V=7\) swapped
+\R{ho/tau0/7/swaps} times a year (\R{ho/tau0/7/harmful_sum} harmful swaps in total), while
+\(\tau=2\%\) with \(V=30\) swapped \R{ho/tau2/30/swaps} times and stayed within
+\R{ho/tau2/30/rel_tau0} of \(\tau=0\)'s deployed RMSE; neither \(\tau=2\%\) nor \(\tau=5\%\) was
+significantly less accurate than \(\tau=0\) in any held-out city-year
+(\R{ho/tau2/30/sigworse_tau0} and \R{ho/tau5/30/sigworse_tau0} of eight).
+
+\input{tables/heldout.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/pool_size_heldout.pdf}
+\caption{Held-out test (H6): mean harmful swaps over all candidate subsets of size \(k\), averaged
+over the eight held-out city-years. SAT stays flat as the pool grows.}
+\label{fig:pool-ho}
+\end{figure}
+
 \ifextended
 \subsection{Additional Results}
 
@@ -427,6 +483,17 @@ Appendix~\ref{app:full}.
 % ---------------------------------------------------------------------------------------------
 \section{Discussion and Limitations}
 
+\textbf{Stability is the main effect.} Differences in deployed accuracy between reasonable rules
+were small, but differences in stability were large. In operation every swap has a cost:
+re-validation, redeployment, changed monitoring baselines and possible rollback. Charging each swap
+a fraction \(\kappa\) of one week's forecast error (exploratory, D4), a rule stricter than
+\(\tau=2\%\) gave the lowest cost-adjusted error in \R{e3/dev/0.25/strict} of
+\R{e3/dev/n} original datasets and \R{e3/ho/0.25/strict} of \R{e3/ho/n} held-out years at
+\(\kappa=0.25\), and in \R{e3/dev/1.0/strict}/\R{e3/dev/n} and \R{e3/ho/1.0/strict}/\R{e3/ho/n}
+at \(\kappa=1\); \(\tau=0\) was never best once swaps had any cost. For accuracy, the paired 95\%
+intervals of \(\tau=2\%\) versus \(\tau=0\) (\(V=30\)) stayed within \(\pm\)\R{e4/E4_dev/tau2} on
+the original datasets and \(\pm\)\R{e4/E4_heldout/tau2} on the held-out years.
+
 \textbf{Practical guidance.} For a forecasting service that re-evaluates weekly, the results support
 a simple default: compare challenger and champion on about a month of recent forecasts and promote
 only for a relative improvement of about 2\%. This keeps the production model stable (fewer
@@ -436,8 +503,9 @@ even more swaps but was slightly, and significantly, worse in \R{sigworse/tau5/3
 (\R{sigworse/tau5/30/names}: \R{station_chennai/tau5/30/rel_tau0_pct}, CI
 \R{station_chennai/tau5/30/rel_tau0_ci}). A
 significance test is a principled alternative, but at weekly frequency it has too little data to
-act, and it is not more reliable when it does. Thresholds of 10\% or never switching are only safe
-if the initial model is known to be good.
+act, and it is not more reliable when it does. Where stability matters most, or the candidate pool
+is large, SAT nearly eliminates harmful swaps without any tuning, at the price of rarely switching.
+Thresholds of 10\%, SAT or never switching are only safe if the initial model is known to be good.
 
 \textbf{Why switching gains little.} The challenger is the best of several candidates on the
 validation window, so its advantage is inflated by selection~\cite{cawley2010}, while true
@@ -470,7 +538,10 @@ one-week window, and \R{range/tau0/7/harmful_pct} of those swaps made the next w
 number of harmful swaps grew with the number of candidates, consistent with selection bias. A 2\%
 threshold on a 30-day window removed most swaps without a significant loss of accuracy in any
 dataset, while a significance-test rule was too cautious to help. Combining all candidates, rather
-than selecting one, was competitive but not uniformly better. Future work: larger candidate pools,
+than selecting one, was competitive but not uniformly better. On eight held-out city-years these
+findings replicated, and a parameter-free selection-adjusted threshold, specified in advance,
+nearly eliminated harmful swaps (\R{ho/sat/30/harmful_sum} in eight years) at the cost of rarely
+switching. Future work: larger candidate pools,
 other forecasting domains, promotion rules that account for the pool size explicitly, and
 switching costs.
 

@@ -1585,6 +1585,115 @@
    ]
   },
   {
+   "policy": "sat",
+   "window": 7,
+   "deployed_rmse": 25.22862914725683,
+   "rmse_ci": [
+    19.391416467442568,
+    30.7870274111804
+   ],
+   "swaps": 3,
+   "harmful": 1,
+   "harmful_rate": 0.3333333333333333,
+   "skipped": 0,
+   "excess_vs_oracle": 0.09113605744567232,
+   "diff_vs_tau0": 1.2136212581428367,
+   "diff_vs_tau0_ci": [
+    -0.22280305332172573,
+    3.327581236887145
+   ],
+   "dm_p_vs_tau0": 0.023738902268123484,
+   "diff_vs_never_ci": [
+    -0.9483428443230458,
+    -0.1591888566404653
+   ],
+   "diff_vs_tau2_ci": [
+    -0.22679255040284726,
+    2.652624774241676
+   ],
+   "dm_p_vs_never": 0.03167786689551267,
+   "champions": [
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned"
+   ],
+   "events": [
+    {
+     "t": "2019-11-12",
+     "from": "sarima",
+     "to": "xgb_tuned",
+     "next_week_rmse_new": 17.43700826859333,
+     "next_week_rmse_old": 18.114309582983186,
+     "harmful": false
+    },
+    {
+     "t": "2020-02-11",
+     "from": "xgb_tuned",
+     "to": "sarima",
+     "next_week_rmse_new": 13.950344572046026,
+     "next_week_rmse_old": 12.754556235334043,
+     "harmful": true
+    },
+    {
+     "t": "2020-05-26",
+     "from": "sarima",
+     "to": "xgb_tuned",
+     "next_week_rmse_new": 17.328396406324412,
+     "next_week_rmse_old": 19.572572818994548,
+     "harmful": false
+    }
+   ]
+  },
+  {
    "policy": "never",
    "window": 7,
    "deployed_rmse": 25.72652361670135,
@@ -2731,6 +2840,115 @@
    ]
   },
   {
+   "policy": "sat",
+   "window": 14,
+   "deployed_rmse": 25.28670469182839,
+   "rmse_ci": [
+    19.45157701799653,
+    30.829461971282942
+   ],
+   "swaps": 3,
+   "harmful": 0,
+   "harmful_rate": 0.0,
+   "skipped": 0,
+   "excess_vs_oracle": 0.09364781979185266,
+   "diff_vs_tau0": 1.2388822600375313,
+   "diff_vs_tau0_ci": [
+    0.09581285406041415,
+    2.912485545332552
+   ],
+   "dm_p_vs_tau0": 0.006560769236745088,
+   "diff_vs_never_ci": [
+    -0.8940912282465711,
+    -0.09348176770064828
+   ],
+   "diff_vs_tau2_ci": [
+    -0.056453560800857644,
+    2.7656379486253537
+   ],
+   "dm_p_vs_never": 0.05788211205949183,
+   "champions": [
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned"
+   ],
+   "events": [
+    {
+     "t": "2019-11-12",
+     "from": "sarima",
+     "to": "xgb_tuned",
+     "next_week_rmse_new": 17.43700826859333,
+     "next_week_rmse_old": 18.114309582983186,
+     "harmful": false
+    },
+    {
+     "t": "2020-05-05",
+     "from": "xgb_tuned",
+     "to": "sarima",
+     "next_week_rmse_new": 19.705752694885227,
+     "next_week_rmse_old": 19.77887159394251,
+     "harmful": false
+    },
+    {
+     "t": "2020-06-02",
+     "from": "sarima",
+     "to": "xgb_tuned",
+     "next_week_rmse_new": 23.654634271828083,
+     "next_week_rmse_old": 24.15313241577024,
+     "harmful": false
+    }
+   ]
+  },
+  {
    "policy": "never",
    "window": 14,
    "deployed_rmse": 25.72652361670135,
@@ -3688,6 +3906,99 @@
      "to": "xgb_tuned",
      "next_week_rmse_new": 23.654634271828083,
      "next_week_rmse_old": 24.15313241577024,
+     "harmful": false
+    }
+   ]
+  },
+  {
+   "policy": "sat",
+   "window": 30,
+   "deployed_rmse": 25.229630014020966,
+   "rmse_ci": [
+    19.37410234465184,
+    30.77353358557093
+   ],
+   "swaps": 1,
+   "harmful": 0,
+   "harmful_rate": 0.0,
+   "skipped": 0,
+   "excess_vs_oracle": 0.09117934484780088,
+   "diff_vs_tau0": 1.2191500594108255,
+   "diff_vs_tau0_ci": [
+    0.08337950674405688,
+    2.802263997027847
+   ],
+   "dm_p_vs_tau0": 0.007463031746393544,
+   "diff_vs_never_ci": [
+    -0.9480827671758969,
+    -0.1498983422469143
+   ],
+   "diff_vs_tau2_ci": [
+    -0.037139602095666406,
+    2.7763761050706965
+   ],
+   "dm_p_vs_never": 0.03363185709224267,
+   "champions": [
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "sarima",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned",
+    "xgb_tuned"
+   ],
+   "events": [
+    {
+     "t": "2019-11-12",
+     "from": "sarima",
+     "to": "xgb_tuned",
+     "next_week_rmse_new": 17.43700826859333,
+     "next_week_rmse_old": 18.114309582983186,
      "harmful": false
     }
    ]
