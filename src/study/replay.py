@@ -77,7 +77,11 @@ def replay_policy(
         else:
             others = [m for m in err if m != champ]
             chall = min(others, key=lambda m: pooled_rmse(err[m][val]))
-            if policy(err[champ][val], err[chall][val]):
+            if getattr(policy, "needs_pool", False):
+                promote = policy(err[champ][val], err[chall][val], [err[m][val] for m in others])
+            else:
+                promote = policy(err[champ][val], err[chall][val])
+            if promote:
                 champ = chall
                 r.swaps += 1
                 new_rmse, old_rmse = pooled_rmse(err[champ][dep]), pooled_rmse(err[old][dep])
@@ -111,13 +115,13 @@ def replay_oracle(origins, err, decisions, week_days: int = 7) -> Replay:
 
 def run(replay: str, params: dict | None = None) -> dict:
     """Replay `replay` (a key of study.replays: which cache, and optionally which candidates)."""
-    from src.study.cache import load_cache, make_schedule
+    from src.study.cache import load_cache, load_series, make_schedule
 
     params = params or load_params()
     study = params["study"]
     spec = study["replays"][replay]
     dataset = spec["cache"]
-    y = pd.read_parquet(ROOT / study["datasets"][dataset])["pm25"]
+    y = load_series(dataset, params)
     sched = make_schedule(y.index, study, params["forecast"]["horizon"])
     origins, err = error_matrices(load_cache(dataset, params, spec.get("candidates")))
     decisions = [sched.replay_start + k * study["decide_every_days"] * DAY

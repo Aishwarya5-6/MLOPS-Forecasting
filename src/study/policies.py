@@ -49,6 +49,45 @@ class DieboldMariano:
         return p < self.alpha
 
 
+def expected_max_normal(m: int) -> float:
+    """E[max of m iid standard normals] (0 for m = 1), by numerical integration."""
+    if m <= 1:
+        return 0.0
+    from scipy import integrate, stats
+
+    f = lambda x: x * m * stats.norm.pdf(x) * stats.norm.cdf(x) ** (m - 1)  # noqa: E731
+    return float(integrate.quad(f, -12, 12)[0])
+
+
+class SelectionAdjusted:
+    """SAT (protocol D4): promote if the relative RMSE gain >= (e_m + 1) * sigma_rel.
+
+    e_m * sigma_rel is the expected optimistic bias of the best of m equally good challengers;
+    +1 * sigma_rel is a one-standard-error margin. No tunable parameter.
+    """
+
+    name = "sat"
+    needs_pool = True
+
+    def threshold(self, champ_err: np.ndarray, pool_errs: list[np.ndarray]) -> float:
+        lc = daily_loss(champ_err)
+        sds = []
+        for e in pool_errs:
+            d = daily_loss(e) - lc
+            d = d[~np.isnan(d)]
+            if len(d) >= 2:
+                sds.append(np.std(d, ddof=1))
+        n = int((~np.isnan(lc)).sum())
+        if not sds or n < 2 or np.nanmean(lc) <= 0:
+            return float("inf")  # not enough information: keep the champion
+        sigma_rel = float(np.mean(sds)) / (2 * float(np.nanmean(lc)) * np.sqrt(n))
+        return (expected_max_normal(len(pool_errs)) + 1.0) * sigma_rel
+
+    def __call__(self, champ_err, chall_err, pool_errs=None) -> bool:
+        tau = self.threshold(champ_err, pool_errs if pool_errs is not None else [chall_err])
+        return decide(pooled_rmse(chall_err), pooled_rmse(champ_err), tau).promote
+
+
 class Never:
     name = "never"
 
@@ -58,4 +97,4 @@ class Never:
 
 def policies_from_params(study: dict) -> list:
     thresholds = [Threshold(t) for t in study["thresholds"]]
-    return [*thresholds, DieboldMariano(study["dm_alpha"]), Never()]
+    return [*thresholds, DieboldMariano(study["dm_alpha"]), SelectionAdjusted(), Never()]

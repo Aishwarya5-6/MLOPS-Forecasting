@@ -37,6 +37,14 @@ class Schedule:
     origins: list[pd.Timestamp]  # every midnight in [cache_start, replay_end]
 
 
+def load_series(dataset: str, params: dict) -> pd.Series:
+    """Hourly PM2.5 for a study dataset; held-out datasets are cut at study.dataset_end."""
+    study = params["study"]
+    y = pd.read_parquet(ROOT / study["datasets"][dataset])["pm25"]
+    end = (study.get("dataset_end") or {}).get(dataset)
+    return y.loc[: pd.Timestamp(end)] if end else y
+
+
 def make_schedule(index: pd.DatetimeIndex, study: dict, horizon: int = 24) -> Schedule:
     last_origin = (index[-1] - (horizon - 1) * HOUR).floor("D")
     replay_start = last_origin - (study["replay_days"] - 1) * DAY
@@ -95,7 +103,7 @@ def eligibility(y: pd.Series, study: dict, horizon: int = 24) -> dict:
 def run_candidate(dataset: str, name: str, params: dict | None = None) -> Path:
     params = params or load_params()
     study, horizon = params["study"], params["forecast"]["horizon"]
-    y = pd.read_parquet(ROOT / study["datasets"][dataset])["pm25"]
+    y = load_series(dataset, params)
     sched = make_schedule(y.index, study, horizon)
     model = build_candidate(study["candidates"][name], params)
     rows, t0 = [], time.time()
@@ -135,7 +143,7 @@ def main(argv: list[str] | None = None) -> None:
     args = p.parse_args(argv)
     if args.check:
         params = load_params()
-        y = pd.read_parquet(ROOT / params["study"]["datasets"][args.dataset])["pm25"]
+        y = load_series(args.dataset, params)
         print(args.dataset, eligibility(y, params["study"], params["forecast"]["horizon"]))
         return
     if args.only:

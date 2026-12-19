@@ -29,11 +29,11 @@ E2_WINDOWS = (7, 14, 30)
 
 
 def _setup(replay: str, params: dict):
-    from src.study.cache import load_cache, make_schedule
+    from src.study.cache import load_cache, load_series, make_schedule
 
     study = params["study"]
     spec = study["replays"][replay]
-    y = pd.read_parquet(ROOT / study["datasets"][spec["cache"]])["pm25"]
+    y = load_series(spec["cache"], params)
     sched = make_schedule(y.index, study, params["forecast"]["horizon"])
     cache = load_cache(spec["cache"], params, spec.get("candidates"))
     origins, err = error_matrices(cache)

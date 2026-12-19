@@ -39,10 +39,35 @@ study:
     # Kolkata, Mumbai excluded by the D1 eligibility rule (~410 days of history < 730)
     station_bengaluru: data/processed/station_bengaluru.parquet
     station_chennai: data/processed/station_chennai.parquet
+    ho_hyderabad_2019: data/processed/station_pm25_hourly.parquet    # D4 held-out year
+    ho_delhi_2019: data/processed/station_delhi.parquet    # D4 held-out year
+    ho_bengaluru_2019: data/processed/station_bengaluru.parquet    # D4 held-out year
+    ho_chennai_2019: data/processed/station_chennai.parquet    # D4 held-out year
+    ho_hyderabad_2018: data/processed/station_pm25_hourly.parquet    # D4 held-out year
+    ho_delhi_2018: data/processed/station_delhi.parquet    # D4 held-out year
+    ho_bengaluru_2018: data/processed/station_bengaluru.parquet    # D4 held-out year
+    ho_chennai_2018: data/processed/station_chennai.parquet    # D4 held-out year
+  dataset_end:              # D4: held-out replays end at the last origin + 23 h
+    ho_hyderabad_2019: "2019-06-01 23:00"
+    ho_delhi_2019: "2019-06-01 23:00"
+    ho_bengaluru_2019: "2019-06-01 23:00"
+    ho_chennai_2019: "2019-06-01 23:00"
+    ho_hyderabad_2018: "2018-06-01 23:00"
+    ho_delhi_2018: "2018-06-01 23:00"
+    ho_bengaluru_2018: "2018-06-01 23:00"
+    ho_chennai_2018: "2018-06-01 23:00"
   dataset_candidates:       # D1: extra cities without the LSTM (compute / heat)
     station_delhi: [snaive, sarima, xgb, xgb_tuned]
     station_bengaluru: [snaive, sarima, xgb, xgb_tuned]
     station_chennai: [snaive, sarima, xgb, xgb_tuned]
+    ho_hyderabad_2019: [snaive, sarima, xgb, xgb_tuned]
+    ho_delhi_2019: [snaive, sarima, xgb, xgb_tuned]
+    ho_bengaluru_2019: [snaive, sarima, xgb, xgb_tuned]
+    ho_chennai_2019: [snaive, sarima, xgb, xgb_tuned]
+    ho_hyderabad_2018: [snaive, sarima, xgb, xgb_tuned]
+    ho_delhi_2018: [snaive, sarima, xgb, xgb_tuned]
+    ho_bengaluru_2018: [snaive, sarima, xgb, xgb_tuned]
+    ho_chennai_2018: [snaive, sarima, xgb, xgb_tuned]
   replays:                  # replay name -> which cache (and optionally a candidate subset)
     cams: {cache: cams}
     station: {cache: station}
@@ -50,6 +75,14 @@ study:
     station_delhi: {cache: station_delhi}
     station_bengaluru: {cache: station_bengaluru}
     station_chennai: {cache: station_chennai}
+    ho_hyderabad_2019: {cache: ho_hyderabad_2019}
+    ho_delhi_2019: {cache: ho_delhi_2019}
+    ho_bengaluru_2019: {cache: ho_bengaluru_2019}
+    ho_chennai_2019: {cache: ho_chennai_2019}
+    ho_hyderabad_2018: {cache: ho_hyderabad_2018}
+    ho_delhi_2018: {cache: ho_delhi_2018}
+    ho_bengaluru_2018: {cache: ho_bengaluru_2018}
+    ho_chennai_2018: {cache: ho_chennai_2018}
   lstm_threads: 4           # D1: LSTM cache runs on 4 threads (station only; cams ran before D1)
   replay_days: 365          # replay window = last 365 days of each dataset
   max_window_days: 30       # cache starts this many days before the replay (longest validation window)
