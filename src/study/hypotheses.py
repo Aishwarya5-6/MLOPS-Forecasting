@@ -7,6 +7,11 @@ H1  tau0 has more harmful swaps than tau2 AND tau5 (per dataset x V cell), and t
 H2  dm has a lower harmful-swap rate than tau2, and the bootstrap CI of (dm - tau2) deployed RMSE
     includes 0 or favours dm (lower bound <= 0).
 H3  for tau in {0, 1, 2}%: harmful swaps do not increase from V=7 -> 14 -> 30.
+
+Held-out years only (protocol D4):
+H4  SAT makes fewer harmful swaps than tau0 (per replay x V cell).
+H5  SAT's deployed RMSE is not significantly worse than tau2 (paired CI lower bound <= 0).
+H6  from k=2 to k=5 candidates, SAT's harmful swaps grow no more than tau2's (V in {7, 30}).
 """
 
 from __future__ import annotations
@@ -18,6 +23,39 @@ import pandas as pd
 from src.config import ROOT, load_params
 
 CONTROLS = {"station_nolstm"}
+
+
+def is_heldout(name: str) -> bool:
+    return name.startswith("ho_")
+
+
+def _growth(e1_rows: list[dict], policy: str, window: int) -> float:
+    """Mean harmful swaps at the largest pool size minus at k = 2 (E1 subset replay)."""
+    rows = {
+        x["k"]: x["harmful"] for x in e1_rows if x["policy"] == policy and x["window"] == window
+    }
+    return rows[max(rows)] - rows[2]
+
+
+def heldout_hypotheses(results: dict, windows: list[int], explo: dict | None) -> dict:
+    out = {}
+    for name, res in results.items():
+        df = _cells(res)
+        h4 = {v: bool(df.loc[("sat", v), "harmful"] < df.loc[("tau0", v), "harmful"])
+              for v in windows}  # fmt: skip
+        h5 = {v: bool(df.loc[("sat", v), "diff_vs_tau2_ci"][0] <= 0) for v in windows}
+        h6 = {}
+        if explo and name in explo:
+            e1 = explo[name]["E1"]
+            for v in (7, 30):
+                h6[v] = bool(_growth(e1, "sat", v) <= _growth(e1, "tau2", v))
+        out[name] = {"H4": h4, "H5": h5, "H6": h6}
+    summary = {}
+    for h in ("H4", "H5", "H6"):
+        vals = [x for d in out.values() for x in d[h].values()]
+        summary[h] = {"holds": sum(vals), "cells": len(vals),
+                      "supported": sum(vals) > len(vals) / 2}  # fmt: skip
+    return {"per_replay": out, "summary": summary}
 
 
 def _cells(res: dict) -> pd.DataFrame:
@@ -75,7 +113,14 @@ def main() -> None:
         f = ROOT / "reports/study" / name / "results.json"
         if f.exists():
             results[name] = json.loads(f.read_text())
-    ev = evaluate(results, study["windows"])
+    dev = {k: v for k, v in results.items() if not is_heldout(k)}
+    held = {k: v for k, v in results.items() if is_heldout(k)}
+    ev = evaluate(dev, study["windows"])
+    explo_file = ROOT / "reports/study/exploratory.json"
+    explo = json.loads(explo_file.read_text()) if explo_file.exists() else None
+    if held:
+        ev["heldout"] = heldout_hypotheses(held, study["windows"], explo)
+        print("held-out:", ev["heldout"]["summary"])
     (ROOT / "reports/study/hypotheses.json").write_text(json.dumps(ev, indent=1))
     for name, d in ev["per_dataset"].items():
         print(f"{name:18s}", {h: d[h] for h in d})

@@ -63,6 +63,14 @@ stages:
       station_delhi: {data: data/processed/station_delhi.parquet}
       station_bengaluru: {data: data/processed/station_bengaluru.parquet}
       station_chennai: {data: data/processed/station_chennai.parquet}
+      ho_hyderabad_2019: {data: data/processed/station_pm25_hourly.parquet}
+      ho_delhi_2019: {data: data/processed/station_delhi.parquet}
+      ho_bengaluru_2019: {data: data/processed/station_bengaluru.parquet}
+      ho_chennai_2019: {data: data/processed/station_chennai.parquet}
+      ho_hyderabad_2018: {data: data/processed/station_pm25_hourly.parquet}
+      ho_delhi_2018: {data: data/processed/station_delhi.parquet}
+      ho_bengaluru_2018: {data: data/processed/station_bengaluru.parquet}
+      ho_chennai_2018: {data: data/processed/station_chennai.parquet}
     do:
       cmd: python -m src.study.cache --dataset ${key}
       deps:
@@ -81,6 +89,7 @@ stages:
         - study.refit_every_days
         - study.candidates
         - study.dataset_candidates
+        - study.dataset_end
         - study.lstm_threads
       outs:
         - data/study/${key}
@@ -93,6 +102,14 @@ stages:
       station_delhi: {cache: station_delhi, data: data/processed/station_delhi.parquet}
       station_bengaluru: {cache: station_bengaluru, data: data/processed/station_bengaluru.parquet}
       station_chennai: {cache: station_chennai, data: data/processed/station_chennai.parquet}
+      ho_hyderabad_2019: {cache: ho_hyderabad_2019, data: data/processed/station_pm25_hourly.parquet}
+      ho_delhi_2019: {cache: ho_delhi_2019, data: data/processed/station_delhi.parquet}
+      ho_bengaluru_2019: {cache: ho_bengaluru_2019, data: data/processed/station_bengaluru.parquet}
+      ho_chennai_2019: {cache: ho_chennai_2019, data: data/processed/station_chennai.parquet}
+      ho_hyderabad_2018: {cache: ho_hyderabad_2018, data: data/processed/station_pm25_hourly.parquet}
+      ho_delhi_2018: {cache: ho_delhi_2018, data: data/processed/station_delhi.parquet}
+      ho_bengaluru_2018: {cache: ho_bengaluru_2018, data: data/processed/station_bengaluru.parquet}
+      ho_chennai_2018: {cache: ho_chennai_2018, data: data/processed/station_chennai.parquet}
     do:
       cmd: python -m src.study.replay --replay ${key}
       deps:
@@ -120,6 +137,15 @@ stages:
       - reports/study/station_delhi/results.json
       - reports/study/station_bengaluru/results.json
       - reports/study/station_chennai/results.json
+      - reports/study/ho_hyderabad_2019/results.json
+      - reports/study/ho_delhi_2019/results.json
+      - reports/study/ho_bengaluru_2019/results.json
+      - reports/study/ho_chennai_2019/results.json
+      - reports/study/ho_hyderabad_2018/results.json
+      - reports/study/ho_delhi_2018/results.json
+      - reports/study/ho_bengaluru_2018/results.json
+      - reports/study/ho_chennai_2018/results.json
+      - reports/study/exploratory.json
       - src/study/hypotheses.py
     params:
       - study.windows
@@ -131,6 +157,19 @@ stages:
     cmd: python -m src.study.exploratory
     deps:
       - data/study
+      - reports/study/cams/results.json
+      - reports/study/station/results.json
+      - reports/study/station_delhi/results.json
+      - reports/study/station_bengaluru/results.json
+      - reports/study/station_chennai/results.json
+      - reports/study/ho_hyderabad_2019/results.json
+      - reports/study/ho_delhi_2019/results.json
+      - reports/study/ho_bengaluru_2019/results.json
+      - reports/study/ho_chennai_2019/results.json
+      - reports/study/ho_hyderabad_2018/results.json
+      - reports/study/ho_delhi_2018/results.json
+      - reports/study/ho_bengaluru_2018/results.json
+      - reports/study/ho_chennai_2018/results.json
       - src/study/exploratory.py
       - src/study/replay.py
       - src/study/policies.py

@@ -19,7 +19,7 @@ import pandas as pd
 
 from src.config import ROOT, load_params
 from src.study.hypotheses import CONTROLS
-from src.study.policies import DieboldMariano, Threshold, daily_loss
+from src.study.policies import DieboldMariano, SelectionAdjusted, Threshold, daily_loss
 from src.study.replay import error_matrices, initial_champion, replay_policy
 from src.study.stats import bootstrap_rmse, ci, dm_test
 
@@ -45,7 +45,7 @@ def _setup(replay: str, params: dict):
 def pool_size(origins, err, decisions, sched, study) -> list[dict]:
     """E1: mean swaps / harmful swaps over all candidate subsets of each size."""
     policies = [Threshold(0.0), Threshold(0.02), Threshold(0.05),
-                DieboldMariano(study["dm_alpha"])]  # fmt: skip
+                DieboldMariano(study["dm_alpha"]), SelectionAdjusted()]  # fmt: skip
     names = list(err)
     rows = []
     for k in range(2, len(names) + 1):
@@ -146,6 +146,40 @@ def combination(cache, origins, err, decisions, study, seed: int) -> dict:
     return {"rmse": rmse, "comparisons": rows}
 
 
+KAPPAS = (0.0, 0.1, 0.25, 0.5, 1.0)
+
+
+def swap_costs(res: dict) -> list[dict]:
+    """E3: cost-adjusted RMSE = sqrt(RMSE^2 + kappa * swaps * RMSE_never^2 / n_weeks), V = 30.
+
+    Derived from SSE + kappa * swaps * (mean weekly SSE of never-switch); the scored hours N are
+    the same for every policy of a replay, so N cancels.
+    """
+    rows = [r for r in res["results"] if r["window"] == 30]
+    never = next(r for r in rows if r["policy"] == "never")["deployed_rmse"]
+    n_weeks = res["n_decisions"]
+    out = []
+    for kappa in KAPPAS:
+        adj = {r["policy"]: float(np.sqrt(r["deployed_rmse"] ** 2
+                                          + kappa * r["swaps"] * never**2 / n_weeks))
+               for r in rows}  # fmt: skip
+        out.append({"kappa": kappa, "best": min(adj, key=adj.get), "adjusted": adj})
+    return out
+
+
+def equivalence(results: dict) -> dict:
+    """E4: largest |bound| of the paired CI of (policy - tau0) relative RMSE, V = 30."""
+    out = {}
+    for pol in ("tau2", "tau5", "sat"):
+        bounds = []
+        for res in results.values():
+            r = next(x for x in res["results"] if x["policy"] == pol and x["window"] == 30)
+            base = r["deployed_rmse"] - r["diff_vs_tau0"]
+            bounds += [abs(100 * b / base) for b in r["diff_vs_tau0_ci"]]
+        out[pol] = max(bounds)
+    return out
+
+
 def main() -> None:
     params = load_params()
     study = params["study"]
@@ -162,7 +196,20 @@ def main() -> None:
         print(f"{name}: E1 {len(out[name]['E1'])} rows; E2 C-eq {e2['C-eq']:.3f} "
               f"C-inv@V30 {e2['C-inv@V30']:.3f} tau0@V30 {e2['tau0@V30']:.3f} "
               f"tau5@V30 {e2['tau5@V30']:.3f}")  # fmt: skip
-    (ROOT / "reports/study/exploratory.json").write_text(json.dumps(out, indent=1))
+    from src.study.hypotheses import is_heldout
+
+    results = {n: json.loads((ROOT / "reports/study" / n / "results.json").read_text())
+               for n in out}  # fmt: skip
+    for name in out:
+        out[name]["E3"] = swap_costs(results[name])
+    dev = {k: v for k, v in results.items() if not is_heldout(k)}
+    held = {k: v for k, v in results.items() if is_heldout(k)}
+    summary = {"E4_dev": equivalence(dev)}
+    if held:
+        summary["E4_heldout"] = equivalence(held)
+    (ROOT / "reports/study/exploratory.json").write_text(
+        json.dumps({**out, "_summary": summary}, indent=1)
+    )
 
 
 if __name__ == "__main__":

@@ -267,9 +267,9 @@ def numbers_tex(results: dict, params: dict) -> str:
         rmses = [r["deployed_rmse"] for r in res["results"] if r["window"] == 30]
         vals[f"{d}/spread_pct"] = f"{100 * (max(rmses) / min(rmses) - 1):.1f}\\%"
     # Cross-dataset ranges (controls excluded), e.g. \R{range/tau0/7/swaps} -> "30--44"
-    from src.study.hypotheses import CONTROLS
+    from src.study.hypotheses import CONTROLS, is_heldout
 
-    counted = [r for k, r in results.items() if k not in CONTROLS]
+    counted = [r for k, r in results.items() if k not in CONTROLS and not is_heldout(k)]
     vals["n_datasets"] = str(len(counted))
     for pol in POLICY_ORDER:
         for v in params["study"]["windows"]:
@@ -291,7 +291,7 @@ def numbers_tex(results: dict, params: dict) -> str:
     for pol in ("tau1", "tau2", "tau5", "tau10", "dm", "never"):
         worse = []
         for name, r in results.items():
-            if name in CONTROLS:
+            if name in CONTROLS or is_heldout(name):
                 continue
             row = next(x for x in r["results"] if x["policy"] == pol and x["window"] == 30)
             if row["diff_vs_tau0_ci"][0] > 0:
@@ -351,7 +351,47 @@ def numbers_tex(results: dict, params: dict) -> str:
     vals["cams/raw_end"] = str(pd.to_datetime(raw["datetime"]).max().date())
     explo_file = ROOT / "reports/study/exploratory.json"
     if explo_file.exists():
-        vals.update(explo_numbers(json.loads(explo_file.read_text())))
+        explo = json.loads(explo_file.read_text())
+        summary = explo.pop("_summary", {})
+        dev_explo = {k: v for k, v in explo.items() if not is_heldout(k)}
+        vals.update(explo_numbers(dev_explo))
+        for part, d in summary.items():  # E4: "within +-x%"
+            for pol, x in d.items():
+                vals[f"e4/{part}/{pol}"] = f"{x:.1f}\\%"
+        for scope, names in (("dev", [k for k in explo if not is_heldout(k)]),
+                             ("ho", [k for k in explo if is_heldout(k)])):  # fmt: skip
+            if not names:
+                continue
+            for kappa in (0.0, 0.1, 0.25, 0.5, 1.0):
+                bests = [next(e for e in explo[n]["E3"] if e["kappa"] == kappa)["best"]
+                         for n in names]  # fmt: skip
+                strict = sum(b in ("tau5", "tau10", "dm", "never", "sat") for b in bests)
+                vals[f"e3/{scope}/{kappa}/strict"] = str(strict)
+                vals[f"e3/{scope}/{kappa}/tau0"] = str(sum(b == "tau0" for b in bests))
+            vals[f"e3/{scope}/n"] = str(len(names))
+    hyp_file = ROOT / "reports/study/hypotheses.json"
+    if hyp_file.exists():
+        hev = json.loads(hyp_file.read_text()).get("heldout")
+        if hev:
+            for h, c in hev["summary"].items():
+                vals[f"{h}/holds"], vals[f"{h}/cells"] = str(c["holds"]), str(c["cells"])
+    held = [r for k, r in results.items() if is_heldout(k)]
+    if held:
+        vals["n_heldout"] = str(len(held))
+        for pol in ("tau0", "tau2", "tau5", "sat", "dm"):
+            for v in (7, 30):
+                rows = [next(x for x in r["results"] if x["policy"] == pol and x["window"] == v)
+                        for r in held]  # fmt: skip
+                vals[f"ho/{pol}/{v}/swaps"] = (
+                    f"{min(x['swaps'] for x in rows)}--{max(x['swaps'] for x in rows)}"
+                )
+                vals[f"ho/{pol}/{v}/harmful_sum"] = str(sum(x["harmful"] for x in rows))
+                rel = [100 * x["diff_vs_tau0"] / (x["deployed_rmse"] - x["diff_vs_tau0"])
+                       for x in rows]  # fmt: skip
+                vals[f"ho/{pol}/{v}/rel_tau0"] = f"{min(rel):+.1f}\\% to {max(rel):+.1f}\\%"
+        worse = sum(next(x for x in r["results"] if x["policy"] == "sat" and x["window"] == 30)
+                    ["diff_vs_tau2_ci"][0] > 0 for r in held)  # fmt: skip
+        vals["ho/sat/30/sigworse_tau2"] = str(worse)
     log = subprocess.run(["git", "log", "--format=%h", "--", "docs/study-protocol.md"],
                          cwd=ROOT, capture_output=True, text=True).stdout.split()  # fmt: skip
     vals["protocol_commit"] = log[-1] if log else "unknown"  # first version (pre-registration)
@@ -373,7 +413,11 @@ def numbers_tex(results: dict, params: dict) -> str:
 def main() -> None:
     params = load_params()
     study = params["study"]
-    results = load_results(study["replays"])
+    from src.study.hypotheses import is_heldout
+
+    all_results = load_results(study["replays"])
+    results = {k: v for k, v in all_results.items() if not is_heldout(k)}  # development
+    heldout = {k: v for k, v in all_results.items() if is_heldout(k)}
     if not results:
         raise SystemExit("no results yet: run python -m src.study.replay --dataset <name>")
     FIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -391,7 +435,11 @@ def main() -> None:
     counted = {k: v for k, v in results.items() if k not in CONTROLS}
     fig_timeline(counted, max(study["windows"]), "timeline_all.pdf")
     write_all(results, DATASET_LABEL, study["windows"])
-    (ROOT / "paper/numbers.tex").write_text(numbers_tex(results, params))
+    if heldout:
+        from src.study.tables import heldout_table
+
+        (ROOT / "paper/tables/heldout.tex").write_text(heldout_table(heldout))
+    (ROOT / "paper/numbers.tex").write_text(numbers_tex(all_results, params))
     print(f"figures for {list(results)} -> {FIG_DIR}; numbers -> paper/numbers.tex")
 
 

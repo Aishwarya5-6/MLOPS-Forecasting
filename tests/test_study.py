@@ -232,3 +232,44 @@ def test_pool_size_covers_every_subset():
     rows = pool_size(origins, err, decisions, sched, study)
     n_subsets = {r["k"]: r["n_subsets"] for r in rows}
     assert n_subsets == {2: 6, 3: 4, 4: 1}  # C(4,2), C(4,3), C(4,4)
+
+
+# --------------------------------------------------------------------------- deviation D4: SAT
+def test_expected_max_normal_known_values():
+    from src.study.policies import expected_max_normal
+
+    assert expected_max_normal(1) == 0.0
+    assert expected_max_normal(2) == pytest.approx(1 / np.sqrt(np.pi), abs=1e-4)  # 0.5642
+    assert expected_max_normal(5) == pytest.approx(1.1630, abs=1e-3)
+
+
+def test_sat_threshold_grows_with_pool_and_shrinks_with_window():
+    from src.study.policies import SelectionAdjusted
+
+    rng = np.random.default_rng(4)
+    sat = SelectionAdjusted()
+
+    def errs(days, k):
+        return [rng.normal(0, 1, (days, H)) ** 2 for _ in range(k)]
+
+    champ7, champ30 = errs(7, 1)[0], errs(30, 1)[0]
+    t_small = sat.threshold(champ30, errs(30, 1))
+    t_large = sat.threshold(champ30, errs(30, 5))
+    assert t_large > t_small > 0
+    assert sat.threshold(champ7, errs(7, 3)) > sat.threshold(champ30, errs(30, 3))
+
+
+def test_sat_adopts_a_clearly_better_model_and_resists_noise():
+    from src.study.policies import SelectionAdjusted
+
+    rng = np.random.default_rng(5)
+    n = 30 + 7 * 52
+    noise = {f"m{i}": rng.normal(0, 1, (n, H)) ** 2 for i in range(5)}
+    origins, err, decisions, _ = _setup(noise, n)
+    r0 = replay_policy(Threshold(0.0), 30, origins, err, decisions, "m0")
+    rs = replay_policy(SelectionAdjusted(), 30, origins, err, decisions, "m0")
+    assert rs.swaps < r0.swaps
+    better = {"bad": rng.normal(0, 3, (n, H)) ** 2, "good": rng.normal(0, 1, (n, H)) ** 2}
+    origins, err, decisions, _ = _setup(better, n)
+    r = replay_policy(SelectionAdjusted(), 30, origins, err, decisions, "bad")
+    assert r.champions[-1] == "good" and r.harmful == 0
