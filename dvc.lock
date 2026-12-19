@@ -1471,8 +1471,8 @@ stages:
       size: 2914
     - path: src/study/figures.py
       hash: md5
-      md5: 11b2061aca9d80116b44a80d47f2e854
-      size: 19496
+      md5: 08a3b86eb4d6a81fd2a85582afeafb2a
+      size: 20109
     - path: src/study/tables.py
       hash: md5
       md5: 93c8f7059d6bae1dfbad537e91bee2cb
@@ -1486,13 +1486,13 @@ stages:
     outs:
     - path: paper/figures
       hash: md5
-      md5: 9b545719bbc2c2e55e01d16c88b96ee5.dir
+      md5: d7c3c66dffc77e7a1aecd748ade9ec68.dir
       size: 152327
       nfiles: 5
     - path: paper/numbers.tex
       hash: md5
-      md5: 357b6163b10f8d725c5780faf300c776
-      size: 152214
+      md5: 768ab2010720667114d71e0696e5cffe
+      size: 152987
     - path: paper/tables
       hash: md5
       md5: d3c11600f540589549828a87252e5be1.dir

@@ -85,9 +85,10 @@ and the accuracy of the model actually deployed?} Our contributions are:
         data and station data from four cities, with block-bootstrap intervals and DM tests on
         deployed accuracy.
 \end{enumerate}
-The short answer: most automatic swaps are noise, a modest threshold on a month of validation
-data removes most of them at no measurable cost, and a significance test is too cautious at
-weekly decision frequency.
+The short answer: most automatic swaps are noise, and their number grows with the number of
+candidates, as selection bias predicts; a 2\% threshold on a month of validation data removes most
+of them without a significant loss of accuracy in any dataset; and a significance test is too
+cautious at weekly decision frequency.
 
 % ---------------------------------------------------------------------------------------------
 \section{Related Work}
@@ -109,6 +110,18 @@ compounds into unnecessary swaps.
 treat promotion as an automated step. Work on concept drift~\cite{gama2014} studies \emph{when the
 data change}; recent work frames \emph{when to retrain} as a cost trade-off~\cite{regol2025}.
 We study the complementary question of \emph{when to replace} the served model, given candidates.
+
+\textbf{Online model selection and combination.} Choosing one of several forecasters each period
+is the classical problem of prediction with expert advice~\cite{cesabianchi2006}. When the best
+model changes over time, algorithms that track a shifting best expert are
+needed~\cite{herbster1998}, and when changing the chosen action is costly, the achievable regret
+changes~\cite{cesabianchi2013}. A promotion threshold acts like hysteresis: it trades
+responsiveness for fewer switches. These results give worst-case guarantees; we instead measure,
+empirically and on real data, how simple rules that practitioners actually configure behave. The
+alternative to selecting is combining: weighting forecasts by their recent accuracy goes back to
+Bates and Granger~\cite{bates1969} and is widely used~\cite{stock2004}, yet simple equal weights are
+often hard to beat, which has been explained by the error in estimating the
+weights~\cite{smith2009}. We include such combinations as an exploratory comparison.
 
 % ---------------------------------------------------------------------------------------------
 \section{Testbed: A Reproducible Forecasting Pipeline}
@@ -352,6 +365,40 @@ oscillate between models of similar accuracy; the oracle's choice changes in mos
 \label{fig:timeline}
 \end{figure*}
 
+\subsection{Exploratory Analyses}
+\label{sec:explo}
+The following analyses were specified in the protocol (deviation D3) before they were run, but
+after the main results; they are exploratory and carry no hypothesis test.
+
+\textbf{Pool size (E1).} If harmful swaps come from selecting the best of several noisy
+candidates, they should increase with the number of candidates. We replayed every subset of
+\(k\) candidates for \(k=2,\dots,K\). At \(\tau=0\), mean harmful swaps did not decrease as \(k\)
+grew in all \R{e1/monotone/7} datasets with \(V=7\) and all \R{e1/monotone/30} with \(V=30\)
+(Fig.~\ref{fig:pool}); on CAMS with \(V=7\) they rose from \R{e1/cams/tau0/7/kmin} with two
+candidates to \R{e1/cams/tau0/7/kmax} with six. With \(\tau=5\%\) and \(V=30\) they stayed near
+one or two per year regardless of \(k\) (CAMS: \R{e1/cams/tau5/30/kmin} to
+\R{e1/cams/tau5/30/kmax}). This is the pattern selection bias predicts, and the reason a
+threshold matters more as the candidate pool grows.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/pool_size.pdf}
+\caption{Exploratory (E1): mean harmful swaps per year over all subsets of \(k\) candidates. Without
+a threshold, harmful swaps grow with the pool size; a 5\% threshold with a 30-day window removes
+the growth.}
+\label{fig:pool}
+\end{figure*}
+
+\textbf{Combining instead of selecting (E2).} Weighting all candidates by the inverse of their
+MSE over the last 30 days and serving the combined forecast changed deployed RMSE by
+\R{e2/inv30/range_tau0} relative to \(\tau=0\) (better in \R{e2/inv30/better_tau0} of
+\R{n_datasets} datasets; the interval excluded zero in \R{e2/inv30/sig_better_tau0}, Hyderabad
+CPCB: \R{e2/station/C-inv@V30/tau0@V30/rel}, CI \R{e2/station/C-inv@V30/tau0@V30/ci}), and by
+\R{e2/inv30/range_tau5} relative to \(\tau=5\%\). Combining is therefore a reasonable alternative
+to selection, consistent with the forecast-combination literature~\cite{timmermann2006,smith2009},
+but it was not uniformly better: on Delhi it was \R{e2/station_delhi/C-inv@V30/tau0@V30/rel}
+versus \(\tau=0\).
+
 \ifextended
 \subsection{Additional Results}
 
@@ -382,8 +429,12 @@ Appendix~\ref{app:full}.
 
 \textbf{Practical guidance.} For a forecasting service that re-evaluates weekly, the results support
 a simple default: compare challenger and champion on about a month of recent forecasts and promote
-only for a relative improvement of roughly 2--5\%. This keeps the production model stable
-(fewer deployments, fewer rollbacks, easier monitoring) at no measurable cost in accuracy. A
+only for a relative improvement of about 2\%. This keeps the production model stable (fewer
+deployments, fewer rollbacks, easier monitoring): at \(V=30\), \(\tau=2\%\) was significantly less
+accurate than \(\tau=0\) in \R{sigworse/tau2/30} of \R{n_datasets} datasets. A 5\% threshold removes
+even more swaps but was slightly, and significantly, worse in \R{sigworse/tau5/30} dataset
+(\R{sigworse/tau5/30/names}: \R{station_chennai/tau5/30/rel_tau0_pct}, CI
+\R{station_chennai/tau5/30/rel_tau0_ci}). A
 significance test is a principled alternative, but at weekly frequency it has too little data to
 act, and it is not more reliable when it does. Thresholds of 10\% or never switching are only safe
 if the initial model is known to be good.
@@ -396,13 +447,15 @@ ensemble was the best single candidate in \R{ensemble_best_static} of \R{n_datas
 
 \textbf{Limitations.}
 \begin{itemize}
-  \item Four cities in one country and five or six candidates. The size of the candidate pool sets
-        how much the challenger's score is inflated, so larger pools would likely need stricter rules.
+  \item Four cities in one country and at most six candidates. Harmful swaps grew with pool size
+        in every dataset (Sec.~\ref{sec:explo}), so larger pools would likely need stricter rules.
   \item The CAMS series are model estimates. The CPCB series are measurements but end in 2020, and
         their replay year includes the COVID-19 lockdown, kept as a stress test.
   \item Hyperparameters were tuned on CAMS only; the three additional cities exclude the LSTM.
   \item 52 decisions per setting give few swaps, so harmful-swap counts are descriptive, and the
         DM tests on deployed accuracy have limited power.
+  \item Many tests are reported without correction for multiple comparisons; the formal claims rest
+        only on the pre-registered H1--H3, and individual \(p\)-values should be read as descriptive.
   \item Swaps are free in our replay. Real deployments add costs (validation, rollout, downstream
         changes), which would favour stricter rules further.
 \end{itemize}
@@ -413,10 +466,13 @@ ensemble was the best single candidate in \R{ensemble_best_static} of \R{n_datas
 Automated champion--challenger promotion is a one-line rule in modern MLOps tooling, but its
 threshold matters. In a pre-registered replay over five PM\textsubscript{2.5} datasets, promoting
 on any improvement swapped the production model \R{range/tau0/7/swaps} times a year with a
-one-week window, and \R{range/tau0/7/harmful_pct} of those swaps made the next week worse. A 2--5\% threshold on a 30-day window
-removed most swaps without hurting accuracy, while a significance-test rule was too cautious to
-help. Future work: larger candidate pools, other forecasting domains, and promotion rules that
-account for the size of the candidate pool explicitly.
+one-week window, and \R{range/tau0/7/harmful_pct} of those swaps made the next week worse; the
+number of harmful swaps grew with the number of candidates, consistent with selection bias. A 2\%
+threshold on a 30-day window removed most swaps without a significant loss of accuracy in any
+dataset, while a significance-test rule was too cautious to help. Combining all candidates, rather
+than selecting one, was competitive but not uniformly better. Future work: larger candidate pools,
+other forecasting domains, promotion rules that account for the pool size explicitly, and
+switching costs.
 
 \ifextended\else
 \section*{Reproducibility}

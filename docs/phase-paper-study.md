@@ -39,7 +39,20 @@ Key numbers, all generated in [paper/numbers.tex](../paper/numbers.tex):
 - **Never switching** depends on the starting model: best in Bengaluru (−1.7%), worst in Chennai (+7.1%).
 - **Exploratory:** the best single model, kept all year, beat every policy in 3 of 5 datasets.
 
-**Practical takeaway:** promote only on a 2–5% improvement measured on about 30 days of recent forecasts.
+**Practical takeaway:** promote only on about a 2% improvement, measured on about 30 days of recent forecasts. τ=2% was never significantly less accurate than τ=0. τ=5% removes more swaps but was slightly worse in Chennai (+0.6%).
+
+## Exploratory analyses (protocol D3, specified before running)
+
+- **E1, pool size.** Replays over every subset of k candidates.
+  - At τ=0, harmful swaps never decreased as k grew, in all 5 datasets and both windows (CAMS, V=7: 9.3 → 24.0).
+  - With τ=5% and V=30 they stayed at about 1–2 whatever k is.
+  - This supports the selection-bias explanation. Figure: `paper/figures/pool_size.pdf`.
+- **E2, combining instead of selecting.** Weekly inverse-MSE weights over 30 days.
+  - Against τ=0: −4.4% to +1.6%, better in 4/5 datasets, but significantly better only in Hyderabad CPCB.
+  - Against τ=5%: −3.5% to +0.6%.
+  - So combining is competitive, but not uniformly better.
+- **Code and output:** `src/study/exploratory.py` writes `reports/study/exploratory.json` (DVC stage `study_exploratory`).
+- **Related work added:** online learning (expert advice, tracking the best expert, switching costs) and forecast combination (Bates & Granger, Stock & Watson, the combination puzzle). All references were verified.
 
 ## Files
 

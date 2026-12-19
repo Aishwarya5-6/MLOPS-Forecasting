@@ -287,6 +287,17 @@ def numbers_tex(results: dict, params: dict) -> str:
             vals[f"range/{pol}/{v}/rel_tau0_pct"] = (
                 f"{100 * min(rel):+.1f}\\% to {100 * max(rel):+.1f}\\%"
             )
+    # policies significantly worse than tau0 (paired bootstrap CI above 0), V=30, counted datasets
+    for pol in ("tau1", "tau2", "tau5", "tau10", "dm", "never"):
+        worse = []
+        for name, r in results.items():
+            if name in CONTROLS:
+                continue
+            row = next(x for x in r["results"] if x["policy"] == pol and x["window"] == 30)
+            if row["diff_vs_tau0_ci"][0] > 0:
+                worse.append(DATASET_LABEL.get(name, name))
+        vals[f"sigworse/{pol}/30"] = str(len(worse))
+        vals[f"sigworse/{pol}/30/names"] = "; ".join(worse) if worse else "none"
     static_wins = sum(
         r["static_rmse"][min(r["static_rmse"], key=r["static_rmse"].get)]
         < min(x["deployed_rmse"] for x in r["results"])
