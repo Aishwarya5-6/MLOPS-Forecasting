@@ -1457,6 +1457,10 @@ stages:
   study_figures:
     cmd: python -m src.study.figures
     deps:
+    - path: reports/study/exploratory.json
+      hash: md5
+      md5: e2e352a2e9e1298d9cffa2dbb013a4c1
+      size: 35160
     - path: reports/study/hypotheses.json
       hash: md5
       md5: 208b2b5ff0d32211175925afb154cf18
@@ -1467,8 +1471,8 @@ stages:
       size: 2914
     - path: src/study/figures.py
       hash: md5
-      md5: 79d68f8712d8c7429ee470ec179a1bff
-      size: 15711
+      md5: 11b2061aca9d80116b44a80d47f2e854
+      size: 19496
     - path: src/study/tables.py
       hash: md5
       md5: 93c8f7059d6bae1dfbad537e91bee2cb
@@ -1482,15 +1486,132 @@ stages:
     outs:
     - path: paper/figures
       hash: md5
-      md5: 5fe213860e570e8ef9f42adfe1ef33fc.dir
-      size: 125251
-      nfiles: 4
+      md5: 9b545719bbc2c2e55e01d16c88b96ee5.dir
+      size: 152327
+      nfiles: 5
     - path: paper/numbers.tex
       hash: md5
-      md5: 7e7d5ed364ab72e21479c2da4a48af40
-      size: 138851
+      md5: 357b6163b10f8d725c5780faf300c776
+      size: 152214
     - path: paper/tables
       hash: md5
       md5: d3c11600f540589549828a87252e5be1.dir
       size: 12153
       nfiles: 11
+  study_exploratory:
+    cmd: python -m src.study.exploratory
+    deps:
+    - path: data/study
+      hash: md5
+      md5: 0a6930b508282934b8e5696597f1fac4.dir
+      size: 2373423
+      nfiles: 23
+    - path: src/study/exploratory.py
+      hash: md5
+      md5: eb7b7d68a7bc4acc075e64d7e94c7819
+      size: 7274
+    - path: src/study/policies.py
+      hash: md5
+      md5: ceca4406cf94edeaf3d77d090bd5fd91
+      size: 1961
+    - path: src/study/replay.py
+      hash: md5
+      md5: 45cdb6a1fcc28c651cd058e42c381db7
+      size: 8877
+    - path: src/study/stats.py
+      hash: md5
+      md5: 8d5b1e3f4065bfc120f2f2953409471b
+      size: 2274
+    params:
+      params.yaml:
+        seed: 42
+        study:
+          datasets:
+            cams: data/processed/pm25_hourly.parquet
+            station: data/processed/station_pm25_hourly.parquet
+            station_delhi: data/processed/station_delhi.parquet
+            station_bengaluru: data/processed/station_bengaluru.parquet
+            station_chennai: data/processed/station_chennai.parquet
+          dataset_candidates:
+            station_delhi:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_bengaluru:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+            station_chennai:
+            - snaive
+            - sarima
+            - xgb
+            - xgb_tuned
+          replays:
+            cams:
+              cache: cams
+            station:
+              cache: station
+            station_nolstm:
+              cache: station
+              candidates:
+              - snaive
+              - sarima
+              - xgb
+              - xgb_tuned
+            station_delhi:
+              cache: station_delhi
+            station_bengaluru:
+              cache: station_bengaluru
+            station_chennai:
+              cache: station_chennai
+          lstm_threads: 4
+          replay_days: 365
+          max_window_days: 30
+          refit_every_days: 30
+          decide_every_days: 7
+          n_decisions: 52
+          candidates:
+            snaive:
+              model: seasonal_naive
+              config: configs/seasonal_naive.yaml
+            sarima:
+              model: sarima
+              config: configs/sarima.yaml
+            xgb:
+              model: xgb
+              config: configs/xgb.yaml
+              set:
+                log_target: true
+            xgb_tuned:
+              model: xgb
+              config: configs/xgb_tuned.yaml
+            lstm:
+              model: lstm
+              config: configs/lstm.yaml
+              set:
+                num_layers: 2
+          derived:
+            ensemble:
+            - xgb_tuned
+            - sarima
+          thresholds:
+          - 0.0
+          - 0.01
+          - 0.02
+          - 0.05
+          - 0.1
+          windows:
+          - 7
+          - 14
+          - 30
+          dm_alpha: 0.05
+          min_valid_fraction: 0.5
+          init_window_days: 30
+          bootstrap_n: 2000
+    outs:
+    - path: reports/study/exploratory.json
+      hash: md5
+      md5: e2e352a2e9e1298d9cffa2dbb013a4c1
+      size: 35160

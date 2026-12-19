@@ -185,3 +185,50 @@ def test_candidate_subsets_and_derived_ensemble(tmp_path, monkeypatch):
     assert full.loc[full.model == "ens", "forecast"].item() == 1.0  # mean of a=0 and c=2
     sub = cache.load_cache("other", {"study": study}, candidates=["a", "b"])
     assert set(sub["model"]) == {"a", "b"}  # ensemble dropped: member c missing
+
+
+# --------------------------------------------------------------------------- deviation D3
+def _synthetic_cache(n_days: int, sds: dict, seed: int = 0) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+    origins = pd.date_range("2025-01-01", periods=n_days, freq="D")
+    actual = rng.uniform(20, 80, size=(n_days, H))
+    rows = []
+    for m, sd in sds.items():
+        fc = actual + rng.normal(0, sd, size=actual.shape)
+        for i, o in enumerate(origins):
+            for s in range(H):
+                rows.append((o, o, s + 1, fc[i, s], actual[i, s], m))
+    return pd.DataFrame(rows, columns=["refit", "origin", "step", "forecast", "actual", "model"])
+
+
+def test_inverse_mse_combination_prefers_the_accurate_model():
+    from src.study.exploratory import combination
+    from src.study.replay import error_matrices
+
+    n = 30 + 7 * 8
+    cache = _synthetic_cache(n, {"good": 1.0, "bad": 5.0})
+    origins, err = error_matrices(cache)
+    decisions = [origins[30] + pd.Timedelta(days=7 * k) for k in range(8)]
+    study = {"decide_every_days": 7, "init_window_days": 30, "min_valid_fraction": 0.5,
+             "bootstrap_n": 200}  # fmt: skip
+    res = combination(cache, origins, err, decisions, study, seed=0)["rmse"]
+    # weights ~ 1/1 : 1/25, so the combination is close to the good model and far better than C-eq
+    assert res["C-inv@V30"] < res["C-eq"]
+    assert res["C-inv@V30"] < 1.3
+
+
+def test_pool_size_covers_every_subset():
+    from src.study.cache import Schedule
+    from src.study.exploratory import pool_size
+    from src.study.replay import error_matrices
+
+    n = 30 + 7 * 6
+    cache = _synthetic_cache(n, {"a": 1.0, "b": 1.0, "c": 1.0, "d": 1.0})
+    origins, err = error_matrices(cache)
+    decisions = [origins[30] + pd.Timedelta(days=7 * k) for k in range(6)]
+    sched = Schedule(origins[0], origins[30], origins[-1], [origins[0]], list(origins))
+    study = {"decide_every_days": 7, "init_window_days": 30, "min_valid_fraction": 0.5,
+             "dm_alpha": 0.05}  # fmt: skip
+    rows = pool_size(origins, err, decisions, sched, study)
+    n_subsets = {r["k"]: r["n_subsets"] for r in rows}
+    assert n_subsets == {2: 6, 3: 4, 4: 1}  # C(4,2), C(4,3), C(4,4)

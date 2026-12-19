@@ -127,10 +127,26 @@ stages:
       - reports/study/hypotheses.json:
           cache: false
 
+  study_exploratory:
+    cmd: python -m src.study.exploratory
+    deps:
+      - data/study
+      - src/study/exploratory.py
+      - src/study/replay.py
+      - src/study/policies.py
+      - src/study/stats.py
+    params:
+      - seed
+      - study
+    outs:
+      - reports/study/exploratory.json:
+          cache: false
+
   study_figures:
     cmd: python -m src.study.figures
     deps:
       - reports/study/hypotheses.json
+      - reports/study/exploratory.json
       - reports/study/tracking_export.json
       - src/study/figures.py
       - src/study/tables.py

@@ -150,6 +150,68 @@ def fig_cities(results: dict, window: int) -> None:
 
 
 # --------------------------------------------------------------------------- numbers.tex
+def fig_pool(explo: dict) -> None:
+    """E1: mean harmful swaps per year against the number of candidates."""
+    panels = [("tau0", 7), ("tau0", 30), ("tau5", 7), ("tau5", 30)]
+    fig, axes = plt.subplots(1, 4, figsize=(7.2, 2.1), sharey=True)
+    for ax, (pol, v) in zip(axes, panels, strict=True):
+        for i, (name, r) in enumerate(explo.items()):
+            rows = sorted((x for x in r["E1"] if x["policy"] == pol and x["window"] == v),
+                          key=lambda x: x["k"])  # fmt: skip
+            ax.plot([x["k"] for x in rows], [x["harmful"] for x in rows], marker="o", ms=3,
+                    lw=1.5, color=SLOTS[i], label=DATASET_LABEL.get(name, name))  # fmt: skip
+        ax.set_title(f"{POLICY_LABEL[pol]}, V = {v} d", fontsize=7.5, color=INK)
+        ax.set_xlabel("candidates (k)")
+        ax.set_xticks(range(2, 7))
+        ax.grid(axis="x", visible=False)
+    axes[0].set_ylabel("harmful swaps\n(mean over subsets)")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=5, fontsize=6.5,
+               bbox_to_anchor=(0.5, -0.12))  # fmt: skip
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "pool_size.pdf")
+    plt.close(fig)
+
+
+def explo_numbers(explo: dict) -> dict[str, str]:
+    """Macros for E1/E2 (exploratory, protocol D3)."""
+    vals: dict[str, str] = {}
+    mono = {7: 0, 30: 0}
+    for name, r in explo.items():
+        for v in (7, 30):
+            rows = sorted((x for x in r["E1"] if x["policy"] == "tau0" and x["window"] == v),
+                          key=lambda x: x["k"])  # fmt: skip
+            h = [x["harmful"] for x in rows]
+            mono[v] += all(b >= a for a, b in zip(h, h[1:], strict=False))
+            vals[f"e1/{name}/tau0/{v}/kmin"] = f"{h[0]:.1f}"
+            vals[f"e1/{name}/tau0/{v}/kmax"] = f"{h[-1]:.1f}"
+            vals[f"e1/{name}/K"] = str(rows[-1]["k"])
+            t5 = sorted((x for x in r["E1"] if x["policy"] == "tau5" and x["window"] == v),
+                        key=lambda x: x["k"])  # fmt: skip
+            vals[f"e1/{name}/tau5/{v}/kmin"] = f"{t5[0]['harmful']:.1f}"
+            vals[f"e1/{name}/tau5/{v}/kmax"] = f"{t5[-1]['harmful']:.1f}"
+        for c in r["E2"]["comparisons"]:
+            k = f"e2/{name}/{c['policy']}/{c['vs']}"
+            vals[f"{k}/rel"] = f"{c['rel_pct']:+.1f}\\%"
+            vals[f"{k}/ci"] = f"[{c['rel_ci_pct'][0]:+.1f}, {c['rel_ci_pct'][1]:+.1f}]\\%"
+            vals[f"{k}/p"] = _fmt(c["dm_p"])
+    for v in (7, 30):
+        vals[f"e1/monotone/{v}"] = str(mono[v])
+    comps = [c for r in explo.values() for c in r["E2"]["comparisons"]
+             if c["policy"] == "C-inv@V30"]  # fmt: skip
+    vs0 = [c for c in comps if c["vs"] == "tau0@V30"]
+    vs5 = [c for c in comps if c["vs"] == "tau5@V30"]
+    vals["e2/inv30/better_tau0"] = str(sum(c["rel_pct"] < 0 for c in vs0))
+    vals["e2/inv30/sig_better_tau0"] = str(sum(c["rel_ci_pct"][1] < 0 for c in vs0))
+    vals["e2/inv30/sig_worse_tau0"] = str(sum(c["rel_ci_pct"][0] > 0 for c in vs0))
+    vals["e2/inv30/range_tau0"] = (f"{min(c['rel_pct'] for c in vs0):+.1f}\\% to "
+                                   f"{max(c['rel_pct'] for c in vs0):+.1f}\\%")  # fmt: skip
+    vals["e2/inv30/range_tau5"] = (f"{min(c['rel_pct'] for c in vs5):+.1f}\\% to "
+                                   f"{max(c['rel_pct'] for c in vs5):+.1f}\\%")  # fmt: skip
+    vals["e2/inv30/sig_better_tau5"] = str(sum(c["rel_ci_pct"][1] < 0 for c in vs5))
+    return vals
+
+
 def _fmt(v) -> str:
     if v is None or (isinstance(v, float) and np.isnan(v)):
         return "--"
@@ -276,6 +338,9 @@ def numbers_tex(results: dict, params: dict) -> str:
     raw = pd.read_csv(ROOT / params["data"]["raw_file"], usecols=["datetime"])
     vals["cams/raw_start"] = params["data"]["start_date"]
     vals["cams/raw_end"] = str(pd.to_datetime(raw["datetime"]).max().date())
+    explo_file = ROOT / "reports/study/exploratory.json"
+    if explo_file.exists():
+        vals.update(explo_numbers(json.loads(explo_file.read_text())))
     log = subprocess.run(["git", "log", "--format=%h", "--", "docs/study-protocol.md"],
                          cwd=ROOT, capture_output=True, text=True).stdout.split()  # fmt: skip
     vals["protocol_commit"] = log[-1] if log else "unknown"  # first version (pre-registration)
@@ -306,6 +371,9 @@ def main() -> None:
     fig_swaps(primary, study["windows"])
     fig_timeline(primary, max(study["windows"]))
     fig_cities(results, max(study["windows"]))
+    explo_file = ROOT / "reports/study/exploratory.json"
+    if explo_file.exists():
+        fig_pool(json.loads(explo_file.read_text()))
     from src.study.hypotheses import CONTROLS
     from src.study.tables import write_all
 
